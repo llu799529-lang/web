@@ -203,3 +203,37 @@ INSERT INTO luo_knowledge (title, category, keywords, content, source, updated_a
 - `keywords` 存英文逗号分隔的关键词，检索时按「问题里是否出现该词」打分（命中 +3，词越长权重略高）。
 - 检索在 Node 侧完成：中文二元组匹配标题 + keywords 命中 + 分类命中，取 Top 3。
 - AI 聊天命中后会把这些片段拼进 system 提示词，模型据此回答；返回体里的 `data.knowledge` 会带上命中详情。
+
+---
+
+## 2026-11-16 14:00　创建商业评论分析批次表 luo_review_batch
+
+```sql
+CREATE TABLE IF NOT EXISTS luo_review_batch (
+  id         INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
+  file_name  VARCHAR(120) NOT NULL               COMMENT '上传的 Excel 文件名',
+  total      INT UNSIGNED NOT NULL               COMMENT '评论总条数',
+  good       INT UNSIGNED NOT NULL               COMMENT '好评数',
+  neutral    INT UNSIGNED NOT NULL               COMMENT '中评数',
+  bad        INT UNSIGNED NOT NULL               COMMENT '差评数',
+  featured   INT UNSIGNED NOT NULL               COMMENT '精选数',
+  avg_score  INT UNSIGNED NOT NULL               COMMENT '平均情感分',
+  created_at DATETIME     NOT NULL               COMMENT '分析时间',
+  PRIMARY KEY (id),
+  KEY idx_luo_review_created (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='商业评论分析批次';
+
+INSERT INTO luo_review_batch (file_name, total, good, neutral, bad, featured, avg_score, created_at) VALUES
+('商业评论-模拟数据1-电商商品.xlsx', 20, 8, 6, 6, 7, 62, '2026-11-15 09:12:00'),
+('商业评论-模拟数据2-餐饮服务.xlsx', 20, 8, 5, 7, 6, 60, '2026-11-15 10:30:00'),
+('商业评论-模拟数据3-应用软件.xlsx', 20, 8, 5, 7, 8, 61, '2026-11-15 14:05:00'),
+('保温杯-双十一评论.xlsx', 20, 11, 4, 5, 9, 68, '2026-11-15 16:20:00'),
+('火锅店-大众点评导出.xlsx', 20, 7, 6, 7, 5, 57, '2026-11-15 19:40:00'),
+('记账App-应用商店评论.xlsx', 20, 9, 4, 7, 7, 63, '2026-11-16 09:15:00'),
+('耳机售后评论.xlsx', 20, 6, 5, 9, 4, 52, '2026-11-16 10:50:00'),
+('在线课程评价.xlsx', 20, 12, 5, 3, 10, 71, '2026-11-16 11:25:00');
+```
+
+说明：
+- 每次上传分析完成写一条批次记录（文件名、条数、三类数量、精选数、平均分）。
+- 8 条测试数据是不同品类评论的历史批次，用于页面之外的数据核对。

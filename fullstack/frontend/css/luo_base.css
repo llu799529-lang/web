@@ -306,3 +306,113 @@ body {
         gap: 0 24px;
     }
 }
+
+/* ==================== 全站顶部导航 ==================== */
+
+body.luo_has_topbar {
+    padding-top: 58px;
+}
+
+.luo_topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 90;
+    height: 58px;
+    background: rgba(255, 255, 255, 0.82);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid rgba(29, 33, 41, 0.07);
+}
+
+.luo_topbar_in {
+    max-width: 1040px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 22px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.luo_brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    text-decoration: none;
+    flex: none;
+}
+
+.luo_brand_mark {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: #1d2129;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: .5px;
+}
+
+.luo_brand_text {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1d2129;
+    letter-spacing: .2px;
+}
+
+.luo_menu {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.luo_menu::-webkit-scrollbar {
+    display: none;
+}
+
+.luo_menu a {
+    flex: none;
+    padding: 6px 11px;
+    border-radius: 7px;
+    font-size: 13px;
+    color: #5b6472;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .16s, color .16s;
+}
+
+.luo_menu a:hover {
+    background: rgba(29, 33, 41, 0.05);
+    color: #1d2129;
+}
+
+.luo_menu a.on {
+    background: rgba(29, 33, 41, 0.07);
+    color: #1d2129;
+    font-weight: 600;
+}
+
+@media (max-width: 720px) {
+    .luo_brand_text {
+        display: none;
+    }
+
+    .luo_topbar_in {
+        padding: 0 14px;
+        gap: 10px;
+    }
+
+    .luo_menu a {
+        padding: 6px 9px;
+        font-size: 12.5px;
+    }
+}
+

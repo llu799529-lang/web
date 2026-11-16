@@ -473,3 +473,68 @@ GET http://localhost:409/api/gallery?category=风景&page=1&pageSize=9
 未命中时 `injected` 为 `false`，行为与之前一致。
 
 修改时间：2026-11-12 15:00
+
+---
+
+## POST /api/review/analyze
+
+- 接口路径：`/api/review/analyze`
+- HTTP 方法：`POST`，`multipart/form-data`
+- 参数：`file` 字段，`.xlsx` / `.xls`，上限 5 MB
+- 说明：解析第一个工作表 → 按每批 10 条**并发**调用大模型 → 合并结果并汇总。
+- 表头需包含「评论内容」；`评分` / `用户昵称` / `评论时间` 可选。
+
+成功响应（截取）：
+
+```json
+{
+  "code": 0,
+  "msg": "ok",
+  "data": {
+    "fileName": "商业评论-模拟数据1-电商商品.xlsx",
+    "sheetName": "评论",
+    "total": 20,
+    "summary": { "total": 20, "good": 11, "neutral": 4, "bad": 5, "featured": 13, "avgScore": 63 },
+    "results": [
+      { "id": 1, "label": "好评", "score": 88, "reason": "保温效果具体可验证，有使用时长", "featured": true,
+        "content": "保温杯用了两周……", "user": "小满", "rating": "5", "time": "2026-11-02 09:12" }
+    ],
+    "featured": ["…按情感分排序的前 6 条…"],
+    "batches": 2,
+    "batchSize": 10,
+    "model": "deepseek-ai/DeepSeek-V4-Flash",
+    "usage": { "prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 2799 },
+    "elapsed": 17009,
+    "promptSample": "发送给大模型的提示词（第 1 批）",
+    "responseSamples": [{ "batch": 1, "content": "{\"results\":[…]}" }]
+  }
+}
+```
+
+失败码：
+
+| code | 含义 |
+|---|---|
+| 4001 | 没有收到文件 |
+| 4002 | 后端未配置 LLM_API_KEY |
+| 4003 | Excel 解析失败（空表 / 没有「评论内容」列） |
+| 5003 | 大模型返回非 2xx |
+| 5004 | 模型返回的不是预期 JSON |
+| 5005 | 调用超时（150 秒）或网络异常 |
+
+模型输出约定：`{"results":[{"id":1,"label":"好评|中评|差评","score":0-100,"reason":"…","featured":true}]}`，
+后端按 `id` 对齐，缺失或非法标签用分数/评分兜底。
+
+修改时间：2026-11-16 14:00
+
+---
+
+## GET /api/review/samples
+
+返回模板与 3 个模拟数据的下载地址（4 个文件都在项目根目录）。
+
+## GET /api/review/download?file=
+
+按白名单下载根目录的 Excel（模板 / 3 个模拟数据）。白名单外的文件名返回 404。
+
+修改时间：2026-11-16 14:00

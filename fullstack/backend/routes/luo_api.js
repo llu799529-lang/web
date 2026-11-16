@@ -10,6 +10,7 @@ const luoNewsController = require('../controllers/luo_news_controller');
 const luoGalleryController = require('../controllers/luo_gallery_controller');
 const luoChatController = require('../controllers/luo_chat_controller');
 const luoKnowledgeController = require('../controllers/luo_knowledge_controller');
+const luoReviewController = require('../controllers/luo_review_controller');
 
 const luoRouter = express.Router();
 
@@ -37,6 +38,13 @@ luoRouter.get('/news', luoNewsController.luoListNews);
 
 /* 图片列表：分页 + 分类筛选 */
 luoRouter.get('/gallery', luoGalleryController.luoListGallery);
+
+/* 商业评论分析：Excel 上传 → LLM 判定 */
+luoRouter.get('/review/samples', luoReviewController.luoListSamples);
+luoRouter.get('/review/download', luoReviewController.luoDownload);
+luoRouter.post('/review/analyze',
+    luoReviewController.luoUpload.single('file'),
+    luoReviewController.luoAnalyze);
 
 /* 校园知识库 */
 luoRouter.get('/knowledge', luoKnowledgeController.luoListKnowledge);

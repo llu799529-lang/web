@@ -159,7 +159,7 @@ function luoBuildPrompt(luoBatch, luoOffset) {
         + '4. featured 表示是否「有价值的精选评论」：只要讲出了具体体验细节'
         + '（时间、型号、用法、分量、价格、售后经历等）或明确点出了具体优缺点，就判 true；'
         + '只有情绪宣泄、只有一句「很好」「不行」、没有任何信息量的判 false。'
-        + '正常情况下，一批里大约三分之一到一半的评论应当是 true，不要全部判 true，也不要全部判 false。\n'
+        + '按每条评论本身的信息量独立判断，不要为了凑比例而放宽或收紧。\n'
         + '5. 必须为输入里的每个 id 输出一条，不要新增、不要遗漏。\n\n'
         + '输出格式（严格遵守，不要加代码块标记，不要加解释文字）：\n'
         + '{"results":[{"id":1,"label":"好评","score":86,"reason":"...","featured":true}]}\n\n'
@@ -370,7 +370,31 @@ async function luoAnalyze(req, res) {
     });
     luoSummary.avgScore = luoResults.length ? Math.round(luoScoreSum / luoResults.length) : 0;
 
-    /* 精选评论：featured 优先，按 score 降序，取 6 条 */
+    /* 精选数量上限：模型可能全判 true，这里按「正文 + 理由」长度取前 35%，最少 3 条 */
+    const luoFeaturedLimit = Math.max(3, Math.round(luoResults.length * 0.35));
+    const luoTrueList = luoResults.filter(function (luoItem) { return luoItem.featured; });
+
+    if (luoTrueList.length > luoFeaturedLimit) {
+        const luoKeepIds = {};
+        luoTrueList
+            .slice()
+            .sort(function (luoA, luoB) {
+                const luoLenA = String(luoA.content).length + String(luoA.reason).length;
+                const luoLenB = String(luoB.content).length + String(luoB.reason).length;
+                return luoLenB - luoLenA;
+            })
+            .slice(0, luoFeaturedLimit)
+            .forEach(function (luoItem) { luoKeepIds[luoItem.id] = true; });
+
+        luoResults.forEach(function (luoItem) {
+            luoItem.featured = !!luoKeepIds[luoItem.id];
+        });
+    }
+
+    /* 重新统计精选数（上面的裁剪会改 featured） */
+    luoSummary.featured = luoResults.filter(function (luoItem) { return luoItem.featured; }).length;
+
+    /* 精选展示：featured 按 score 降序，取 6 条 */
     const luoFeatured = luoResults
         .filter(function (luoItem) { return luoItem.featured; })
         .sort(function (luoA, luoB) { return luoB.score - luoA.score; })

@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <!--
     姓名：罗亚博 | 学号：409
-    时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash
-    功能名称：新闻列表页（数据存于 MySQL 的 luo_news 表，页面显示接口链接与返回数据）
+    时间：2026-11-23 | 大模型：DeepSeek-V4.1-Flash
+    功能名称：新闻列表页（数据存于 Supabase Postgres 的 news 表，前端经 PostgREST 直接读取）
+    说明：上一版走 MySQL + /api/news 的页面保留在 news-mysql.html
 -->
 <html lang="zh-CN">
 <head>
@@ -12,61 +13,176 @@
     <link rel="stylesheet" href="css/luo_base.css">
     <link rel="stylesheet" href="css/luo_news.css">
 </head>
-<body>
+<body class="luo_news_body">
 <canvas id="luoCanvas" class="luo_canvas"></canvas>
 
-<div class="luo_page">
-    <header class="luo_head">
-        <h1 class="luo_title">新闻列表</h1>
-        <p class="luo_sub">
-            新闻存在 MySQL 的 <b>luo_news</b> 表里，本页通过后端接口 <code>GET /api/news</code> 取回数据再渲染。
-        </p>
+<div class="progress-rail" aria-hidden="true"><i id="progressBar"></i></div>
 
-        <dl class="luo_meta">
-            <div><dt>姓名</dt><dd>罗亚博</dd></div>
-            <div><dt>学号</dt><dd>409</dd></div>
-            <div><dt>数据表</dt><dd>luo_news</dd></div>
-            <div><dt>接口</dt><dd>/api/news</dd></div>
-        </dl>
-    </header>
-
-    <main>
-        <h2 class="luo_h2">后端接口 <span class="luo_count" id="luoApiState">连接中…</span></h2>
-
-        <div class="luo_api">
-            <span class="luo_method">GET</span>
-            <a class="luo_url" id="luoApiUrl" href="/api/news" target="_blank" rel="noopener">/api/news</a>
-            <span class="luo_api_meta" id="luoApiMeta">—</span>
+<header class="masthead" id="masthead">
+    <div class="wrap">
+        <div class="utility">
+            <div class="utility__left">
+                <span id="todayText">2026 年 11 月 23 日</span>
+                <span class="dot-sep"></span>
+                <span>罗亚博 · 409</span>
+            </div>
+            <div class="utility__center">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span id="dataSource">正在读取稿件…</span>
+            </div>
+            <div class="utility__right">
+                <span class="dbchip" id="dbChip">Supabase</span>
+                <a class="linkish" href="database.md" target="_blank" rel="noopener">database.md</a>
+            </div>
         </div>
 
-        <p class="luo_hint">
-            点这条链接会在新标签页直接看到接口返回的 JSON；下面的列表就是用它的 <code>data.list</code> 渲染的。
-            每行数据都来自数据库，不是写死在页面里的。
-        </p>
-
-        <h2 class="luo_h2">分类 <span class="luo_count" id="luoCatHint">全部</span></h2>
-        <div class="luo_tabs" id="luoTabs"></div>
-
-        <div class="luo_list" id="luoList">
-            <p class="luo_empty">正在从数据库读取…</p>
+        <div class="brandrow">
+            <a class="wordmark" href="index.html" aria-label="返回首页">
+                <span class="wordmark__cn">深读</span>
+                <span class="wordmark__en">DEEP&nbsp;READ</span>
+            </a>
+            <p class="brandrow__note">高级网页设计 · 新闻列表<br />后台与数据库：Supabase</p>
+            <div class="searchbox" role="search">
+                <i data-lucide="search" class="ico"></i>
+                <input id="searchInput" type="search" placeholder="搜索标题、作者、标签" autocomplete="off" aria-label="搜索新闻" />
+                <kbd>/</kbd>
+            </div>
         </div>
 
-        <div class="luo_pager" id="luoPager"></div>
+        <nav class="channelbar" aria-label="频道导航">
+            <div class="channels" id="channels"></div>
+            <div class="sorter" role="group" aria-label="排序方式">
+                <button class="sorter__btn is-active" data-sort="latest" type="button">最新</button>
+                <button class="sorter__btn" data-sort="hot" type="button">最热</button>
+            </div>
+        </nav>
+    </div>
+</header>
 
-        <h2 class="luo_h2">接口返回的数据 <span class="luo_count" id="luoRawHint">data.list</span></h2>
-        <details class="luo_raw" id="luoRawBox">
-            <summary>展开原始 JSON 与本次执行的 SQL</summary>
-            <pre class="luo_code" id="luoRaw">—</pre>
-        </details>
-    </main>
+<main class="wrap main">
 
-    <footer class="luo_foot">
-        罗亚博 · 学号 409 · 计算机 24004 · 2026-11-09 · <a href="index.html">返回首页</a>
-    </footer>
-</div>
+    <section class="lead" aria-label="今日头条">
+        <article class="lead__main" id="leadMain" hidden></article>
+        <div class="lead__side">
+            <div class="wire">
+                <div class="wire__head">
+                    <span class="wire__title">快讯</span>
+                    <span class="wire__live"><span class="live-dot"></span>LIVE</span>
+                </div>
+                <ol class="wire__list" id="wireList"></ol>
+            </div>
+            <article class="pick" id="leadPick" hidden></article>
+        </div>
+    </section>
+
+    <div class="content">
+        <section class="stream" aria-label="新闻列表">
+            <div class="stream__head">
+                <h2 class="stream__title" id="streamTitle">全部报道</h2>
+                <p class="stream__count" id="streamCount">正在读取…</p>
+            </div>
+
+            <div class="list" id="newsList" aria-live="polite"></div>
+
+            <div class="empty" id="emptyState" hidden>
+                <i data-lucide="newspaper" class="empty__ico"></i>
+                <p class="empty__title">没有匹配的报道</p>
+                <p class="empty__sub">换个关键词，或回到全部频道看看。</p>
+                <button class="btn btn--ghost" type="button" id="resetBtn">清空筛选</button>
+            </div>
+
+            <div class="loadmore" id="loadmore">
+                <button class="btn btn--more" type="button" id="moreBtn">
+                    <span>加载更多</span>
+                    <i data-lucide="arrow-down" class="ico"></i>
+                </button>
+                <p class="loadmore__hint" id="loadmoreHint"></p>
+            </div>
+        </section>
+
+        <aside class="rail" aria-label="侧栏">
+            <div class="rail__block">
+                <h3 class="rail__title"><span>热门榜</span><small>24H</small></h3>
+                <ol class="ranking" id="ranking"></ol>
+            </div>
+
+            <div class="rail__block">
+                <h3 class="rail__title"><span>编辑推荐</span></h3>
+                <ul class="briefs" id="briefs"></ul>
+            </div>
+
+            <div class="rail__block rail__block--meta" id="about">
+                <h3 class="rail__title"><span>本报数据</span></h3>
+                <dl class="stats">
+                    <div><dt>稿件</dt><dd id="statTotal">—</dd></div>
+                    <div><dt>累计阅读</dt><dd id="statViews">—</dd></div>
+                    <div><dt>评论</dt><dd id="statComments">—</dd></div>
+                </dl>
+                <p class="stats__note">
+                    数据存储于 Supabase Postgres 的 <code>news</code> 表，前端经 PostgREST 读取。
+                    <span id="statSource" class="tag tag--src">…</span>
+                </p>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="wrap footer__inner">
+        <div class="footer__brand">
+            <span class="footer__cn">深读</span>
+            <span class="footer__en">DEEP READ</span>
+        </div>
+        <div class="footer__cols">
+            <div>
+                <h4>频道</h4>
+                <p>城市 / 科技 / 文化 / 商业 / 影像 / 观点</p>
+            </div>
+            <div>
+                <h4>技术</h4>
+                <p>Supabase Postgres · PostgREST · 原生 JS</p>
+            </div>
+            <div>
+                <h4>说明</h4>
+                <p>高级网页设计作业，20 条稿件为模拟数据。</p>
+            </div>
+        </div>
+    </div>
+    <div class="wrap footer__bottom">
+        <span>罗亚博 · 学号 409 · 计算机 24004 · 2026-11-23</span>
+        <span>数据库信息见 <a href="database.md">database.md</a></span>
+    </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-modal="true" role="dialog" aria-label="稿件详情">
+    <div class="drawer__bar">
+        <span class="drawer__kicker">深读 · 稿件</span>
+        <button class="iconbtn" type="button" id="closeDrawer" aria-label="关闭">
+            <i data-lucide="x"></i>
+        </button>
+    </div>
+    <div class="drawer__body" id="drawerBody"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<template id="skeletonRow">
+    <div class="row row--skeleton">
+        <div class="sk sk--num"></div>
+        <div class="row__body">
+            <div class="sk sk--tag"></div>
+            <div class="sk sk--title"></div>
+            <div class="sk sk--line"></div>
+            <div class="sk sk--line sk--short"></div>
+        </div>
+        <div class="sk sk--thumb"></div>
+    </div>
+</template>
 
 <script src="js/luo_nav.js"></script>
-<script src="js/luo_canvas.js"></script>
+<script src="js/luo_sb_config.js"></script>
+<script src="js/vendor/lucide.min.js"></script>
 <script src="js/luo_news.js"></script>
 </body>
 </html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.ico?v=2" sizes="any">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
+    <meta name="theme-color" content="#ff9d00">
+    <meta name="description" content="发布游记｜马蜂窝旅行社区">
+    <meta name="keywords" content="发布游记,旅行攻略,马蜂窝">
+    <title>写游记｜马蜂窝旅行社区</title>
+    <link rel="stylesheet" href="css/luoyabo.css?v=20261214b">
+    <link rel="stylesheet" href="fonts/iconfont.css">
+</head>
+
+<body>
+    <header class="luo_ix_hd">
+        <div class="luo_ix_hd_wrap">
+            <a class="luo_ix_logo" href="index.html" title="马蜂窝首页"></a>
+            <ul class="luo_ix_nav">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="destinations.html">目的地</a></li>
+                <li><a href="localdeals.html">去旅行</a></li>
+                <li><a href="about.html">关于</a></li>
+            </ul>
+            <div class="luo_ix_right">
+                <a class="luo_ix_ic" href="about.html" title="客服" aria-label="客服"><i class="iconfont icon-faxian"></i></a>
+                <a class="luo_ix_ic" href="profile.html" title="我的" aria-label="我的"><i class="iconfont icon-wode"></i></a>
+                <a class="txt luo_header__login" href="login.html">登录</a>
+                <span class="luo_ix_split">|</span>
+                <a class="txt luo_header__reg" href="register.html">注册</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="luo_container">
+        <div class="luo_page_head">
+            <h1>写一篇游记</h1>
+            <p>记录路线、花费和踩过的坑，别人照着你的行程就能走。</p>
+        </div>
+
+        <form class="luo_auth_card luo_pub_card" id="luoPubForm" novalidate>
+            <div class="luo_field">
+                <label for="luoPubTitle">标题</label>
+                <input id="luoPubTitle" maxlength="80" placeholder="例如：大理四日：环海西路慢慢骑">
+            </div>
+
+            <div class="luo_field">
+                <label for="luoPubDest">目的地</label>
+                <select id="luoPubDest"></select>
+            </div>
+
+            <div class="luo_pub_row">
+                <div class="luo_field">
+                    <label for="luoPubDays">行程天数</label>
+                    <input id="luoPubDays" type="number" min="1" max="60" value="3">
+                </div>
+                <div class="luo_field">
+                    <label for="luoPubCost">人均花费（元）</label>
+                    <input id="luoPubCost" type="number" min="0" value="2800">
+                </div>
+            </div>
+
+            <div class="luo_field">
+                <label for="luoPubCover">封面</label>
+                <select id="luoPubCover">
+                    <option value="snow-mountain.jpg">雪山</option>
+                    <option value="dali-lake.jpg">湖海</option>
+                    <option value="kyoto-street.jpg">古城街道</option>
+                    <option value="qinghai-lake.jpg">高原湖</option>
+                    <option value="island-sea.jpg">海岛</option>
+                    <option value="snow-village.jpg">雪村</option>
+                </select>
+            </div>
+
+            <div class="luo_field">
+                <label for="luoPubSummary">摘要（可留空，自动截取正文）</label>
+                <input id="luoPubSummary" maxlength="200" placeholder="一句话说清这篇适合谁、几天、花多少">
+            </div>
+
+            <div class="luo_field">
+                <label for="luoPubContent">正文</label>
+                <textarea id="luoPubContent" rows="12" maxlength="4000"
+                    placeholder="第 1 天：……&#10;第 2 天：……&#10;交通、住宿、吃饭分别多少钱，哪里可以省。"></textarea>
+            </div>
+
+            <div class="luo_pub_ops">
+                <span id="luoPubTip">正文至少 30 字</span>
+                <button class="luo_btn luo_is_primary" type="submit" id="luoPubSubmit">发布</button>
+            </div>
+        </form>
+    </div>
+
+    <footer class="luo_footer">
+        <div class="luo_container">
+            <p class="luo_footer__text">本页面为《高级网页设计I》课程实验作品，仅用于教学演示，版式参考自马蜂窝旅游网。</p>
+            <p class="luo_footer__text">学号：24001010409　姓名：罗亚博</p>
+        </div>
+    </footer>
+
+    <script src="js/luo_util.js"></script>
+<script src="js/luo_mock_data.js"></script>
+<script src="js/luo_mock.js"></script>
+    <script src="js/luo_api.js"></script>
+    <script src="js/luo_publish.js"></script>
+    <script src="js/luo_ai.js"></script>
+</body>
+
+</html>

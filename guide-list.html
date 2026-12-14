@@ -1,0 +1,147 @@
+<!-- 姓名：luoyabo | 学号：409 | 时间：2026-12-06 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.ico?v=2" sizes="any">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
+    <meta name="theme-color" content="#ff9d00">
+    <meta name="description" content="按目的地、关键词与热度筛选游记攻略，支持分页与最新发布排序。">
+    <meta name="keywords" content="旅行攻略,游记,目的地,行程规划,马蜂窝">
+    <meta property="og:title" content="攻略列表｜马蜂窝旅行社区">
+    <meta property="og:description" content="按目的地、关键词与热度筛选游记攻略，支持分页与最新发布排序。">
+    <meta property="og:type" content="website">
+        <title>旅游攻略_游记大全 - 马蜂窝</title>
+    <!-- luoyabo | 409 | 2026-12-06 | DeepSeek-V4.1-Flash -->
+    <link rel="stylesheet" href="css/luoyabo.css?v=20261214b">
+</head>
+<body>
+
+<header class="luo_ix_hd">
+    <div class="luo_ix_hd_wrap">
+        <a class="luo_ix_logo" href="index.html" title="马蜂窝自由行">马蜂窝</a>
+
+        <ul class="luo_ix_nav">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="destinations.html">目的地</a></li>
+            <li class="luo_is_on">
+                <a href="localdeals.html">去旅行<i class="luo_ix_caret"></i></a>
+                <div class="luo_ix_drop">
+                    <a href="localdeals.html">当地游</a>
+                    <a href="localdeals.html">自由行</a>
+                    <a href="localdeals.html">跟团游</a>
+                </div>
+            </li>
+            <li><a href="destinations.html">订酒店</a></li>
+            <li>
+                <a href="guide-list.html">社区<i class="luo_ix_caret"></i></a>
+                <div class="luo_ix_drop">
+                    <a href="guide-list.html">蜂首俱乐部</a>
+                    <a href="guide-list.html">小组</a>
+                </div>
+            </li>
+            <li><a href="app.html">APP</a></li>
+            <li><a href="app.html">无障碍</a></li>
+        </ul>
+
+        <div class="luo_ix_right">
+            <a class="luo_ix_ic" href="about.html" title="客服" aria-label="客服"><i class="iconfont icon-faxian"></i></a>
+            <a class="luo_ix_ic" href="about.html" title="下载" aria-label="下载"><i class="iconfont icon-gengduo"></i></a>
+            <a class="luo_ix_ic" href="profile.html" title="收藏" aria-label="收藏"><i class="iconfont icon-wode"></i></a>
+            <a class="txt luo_header__login" href="login.html">登录</a>
+            <span class="luo_ix_split">|</span>
+            <a class="txt luo_header__reg" href="register.html">注册</a>
+        </div>
+    </div>
+</header>
+
+<div class="luo_container">
+    <div class="luo_crumb">
+        <a href="index.html">首页</a><span>/</span><a href="localdeals.html">去旅行</a><span>/</span>旅游攻略
+    </div>
+
+    <div class="luo_page_head">
+        <h1>旅游攻略</h1>
+        <p>真实行程与花费，按目的地、天数、热度筛选。点开任意一篇看完整路书。</p>
+    </div>
+
+    <div class="luo_list_layout">
+        <!-- 左：筛选 -->
+        <aside class="luo_filter">
+            <div class="luo_filter_group">
+                <h4>目的地</h4>
+                <div class="luo_filter_opts" id="luoFiltDest">
+                    <button class="luo_is_on" data-dest="全部">全部</button>
+                </div>
+            </div>
+
+            <div class="luo_filter_group">
+                <h4>行程天数</h4>
+                <div class="luo_filter_opts" id="luoFiltDays">
+                    <button class="luo_is_on" data-days="0">不限</button>
+                    <button data-days="3">3 天内</button>
+                    <button data-days="5">5 天内</button>
+                    <button data-days="7">7 天内</button>
+                </div>
+            </div>
+
+            <div class="luo_filter_group">
+                <h4>排序</h4>
+                <div class="luo_filter_opts" id="luoFiltSort">
+                    <button class="luo_is_on" data-sort="likes">按热门</button>
+                    <button data-sort="new">按最新</button>
+                </div>
+            </div>
+
+            <div class="luo_filter_group" style="border-bottom:0;margin-bottom:0">
+                <h4>关键词</h4>
+                <form id="luoListSearch" style="display:flex;gap:6px">
+                    <input id="luoListKw" type="text" placeholder="如：雪 / 骑行"
+                           style="flex:1;min-width:0;height:32px;padding:0 9px;border:1px solid #e2e2e2;border-radius:3px;font-size:12px;background:#fafafa">
+                    <button type="submit" class="luo_btn" style="padding:0 9px;height:32px">
+                        <i class="iconfont icon-sousuotianchong"></i>
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        <!-- 右：列表 -->
+        <section>
+            <div class="luo_feed__head">
+                <ul class="luo_feed__tabs" id="luoListTabs">
+                    <li class="luo_feed__tab luo_feed__tab--active"><button type="button" data-tab="likes">热门游记</button></li>
+                    <li class="luo_feed__tab"><button type="button" data-tab="new">最新发表</button></li>
+                </ul>
+                <a href="login.html" class="luo_feed__write">写游记</a>
+            </div>
+
+            <div class="luo_list_head" style="border:0;padding:14px 0 0">
+                <h1 id="luoListTitle" style="font-size:14px;font-weight:600">全部攻略</h1>
+                <span id="luoListCount">—</span>
+            </div>
+
+            <div class="luo_rows" id="luoRows">
+                <div class="luo_empty">正在加载…</div>
+            </div>
+
+            <div class="luo_pager" id="luoPager"></div>
+        </section>
+    </div>
+</div>
+
+<footer class="luo_footer">
+    <div class="luo_container">
+        <p class="luo_footer__text">本页面为《高级网页设计I》课程实验作品，仅用于教学演示，版式参考自马蜂窝旅游网。</p>
+        <p class="luo_footer__text">学号：24001010409　姓名：罗亚博</p>
+    </div>
+</footer>
+
+<script src="js/luo_util.js"></script>
+<script src="js/luo_mock_data.js"></script>
+<script src="js/luo_mock.js"></script>
+<script src="js/luo_api.js"></script>
+<script src="js/luo_list.js"></script>
+<script src="js/luo_ai.js"></script>
+</body>
+</html>

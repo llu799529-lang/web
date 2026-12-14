@@ -1,4 +1,5 @@
-<!-- 姓名：luoyabo | 学号：409 | 时间：2026-12-06 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 姓名：luoyabo | 学号：409 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 功能名称：目的地（按马蜂窝原站「目的地 · 热门目的地」版式还原；数据来自 /api/destinations） -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -7,13 +8,12 @@
     <link rel="icon" href="favicon.ico?v=2" sizes="any">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
     <meta name="theme-color" content="#ff9d00">
-    <meta name="description" content="14 个国内与海外目的地，含最佳季节、建议天数、热度与收录攻略数。">
-    <meta name="keywords" content="旅行攻略,游记,目的地,行程规划,马蜂窝">
+    <meta name="description" content="热门目的地：最受大家喜欢的目的地推荐，按大区浏览国内与海外目的地。">
+    <meta name="keywords" content="目的地,旅游目的地,国内游,出境游,马蜂窝">
     <meta property="og:title" content="目的地｜马蜂窝旅行社区">
-    <meta property="og:description" content="14 个国内与海外目的地，含最佳季节、建议天数、热度与收录攻略数。">
+    <meta property="og:description" content="热门目的地：最受大家喜欢的目的地推荐。">
     <meta property="og:type" content="website">
-        <title>目的地_旅游目的地大全 - 马蜂窝</title>
-    <!-- luoyabo | 409 | 2026-12-06 | DeepSeek-V4.1-Flash -->
+    <title>目的地, 精选国内外旅游目的地 - 马蜂窝</title>
     <link rel="stylesheet" href="css/luoyabo.css">
 </head>
 <body>
@@ -26,11 +26,11 @@
             <li><a href="index.html">首页</a></li>
             <li class="luo_is_on"><a href="destinations.html">目的地</a></li>
             <li>
-                <a href="guide-list.html">去旅行<i class="luo_ix_caret"></i></a>
+                <a href="localdeals.html">去旅行<i class="luo_ix_caret"></i></a>
                 <div class="luo_ix_drop">
-                    <a href="guide-list.html">当地游</a>
-                    <a href="guide-list.html">自由行</a>
-                    <a href="guide-list.html">跟团游</a>
+                    <a href="localdeals.html">当地游</a>
+                    <a href="localdeals.html">自由行</a>
+                    <a href="localdeals.html">跟团游</a>
                 </div>
             </li>
             <li><a href="destinations.html">订酒店</a></li>
@@ -41,13 +41,13 @@
                     <a href="guide-list.html">小组</a>
                 </div>
             </li>
-            <li><a href="about.html">APP</a></li>
-            <li><a href="about.html">无障碍</a></li>
+            <li><a href="app.html">APP</a></li>
+            <li><a href="app.html">无障碍</a></li>
         </ul>
 
         <div class="luo_ix_right">
-            <a class="luo_ix_ic" href="about.html" title="客服" aria-label="客服"><i class="iconfont icon-faxian"></i></a>
-            <a class="luo_ix_ic" href="about.html" title="下载" aria-label="下载"><i class="iconfont icon-gengduo"></i></a>
+            <a class="luo_ix_ic" href="app.html" title="客服" aria-label="客服"><i class="iconfont icon-faxian"></i></a>
+            <a class="luo_ix_ic" href="app.html" title="下载" aria-label="下载"><i class="iconfont icon-gengduo"></i></a>
             <a class="luo_ix_ic" href="profile.html" title="收藏" aria-label="收藏"><i class="iconfont icon-wode"></i></a>
             <a class="txt luo_header__login" href="login.html">登录</a>
             <span class="luo_ix_split">|</span>
@@ -56,24 +56,22 @@
     </div>
 </header>
 
-<div class="luo_container">
-    <div class="luo_crumb">
-        <a href="index.html">首页</a><span>/</span>目的地
+<div class="luo_mdd_wrap">
+
+    <div class="luo_mdd_search">
+        <input id="luoMddKw" type="text" placeholder="搜索目的地" autocomplete="off">
+        <button type="button" id="luoMddBtn">搜索</button>
     </div>
 
-    <div class="luo_page_head">
-        <h1>热门目的地</h1>
-        <p>全部目的地按站内热度排序。每个都标了最佳季节与建议天数，点进去看当地攻略。</p>
+    <div class="luo_mdd_hd">
+        <h2>热门目的地</h2>
+        <p>最受大家喜欢的目的地推荐</p>
     </div>
 
-    <div class="luo_filter_opts luo_dest_filter" id="luoRegionFilter">
-        <button class="luo_is_on" data-region="全部">全部</button>
-        <button data-region="国内">国内</button>
-        <button data-region="海外">海外</button>
-    </div>
+    <ul class="luo_mdd_tabs" id="luoMddTabs"></ul>
 
-    <div class="luo_dest_list" id="luoDestList">
-        <div class="luo_empty">正在加载…</div>
+    <div id="luoMddPanel">
+        <div class="luo_mdd_empty">正在加载…</div>
     </div>
 </div>
 
@@ -88,7 +86,7 @@
 <script src="js/luo_mock_data.js"></script>
 <script src="js/luo_mock.js"></script>
 <script src="js/luo_api.js"></script>
-<script src="js/luo_dest.js"></script>
+<script src="js/luo_mdd.js"></script>
 <script src="js/luo_ai.js"></script>
 </body>
 </html>

@@ -1,0 +1,188 @@
+<!-- 姓名：luoyabo | 学号：409 | 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 功能名称：去旅行 · 当地游（按马蜂窝原站 localdeals 版式还原；数据来自 /api/guides） -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.ico?v=2" sizes="any">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
+    <meta name="theme-color" content="#ff9d00">
+    <meta name="description" content="当地游：一日游、多日游、户外活动、美食套餐、演出展览、接送机包车，数据来自本站数据库。">
+    <meta name="keywords" content="当地游,一日游,多日游,自由行,马蜂窝">
+    <meta property="og:title" content="当地游｜马蜂窝旅行社区">
+    <meta property="og:description" content="当地游：一日游、多日游、户外活动、美食套餐、演出展览、接送机包车。">
+    <meta property="og:type" content="website">
+    <title>马蜂窝当地游,优质一日游、美食、娱乐、生活特惠 - 马蜂窝</title>
+    <link rel="stylesheet" href="css/luoyabo.css?v=20261214b">
+</head>
+<body>
+
+<header class="luo_ix_hd">
+    <div class="luo_ix_hd_wrap">
+        <a class="luo_ix_logo" href="index.html" title="马蜂窝自由行">马蜂窝</a>
+
+        <ul class="luo_ix_nav">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="destinations.html">目的地</a></li>
+            <li class="luo_is_on">
+                <a href="localdeals.html">去旅行<i class="luo_ix_caret"></i></a>
+                <div class="luo_ix_drop">
+                    <a href="localdeals.html">当地游</a>
+                    <a href="localdeals.html">自由行</a>
+                    <a href="localdeals.html">跟团游</a>
+                </div>
+            </li>
+            <li><a href="destinations.html">订酒店</a></li>
+            <li>
+                <a href="guide-list.html">社区<i class="luo_ix_caret"></i></a>
+                <div class="luo_ix_drop">
+                    <a href="guide-list.html">蜂首俱乐部</a>
+                    <a href="guide-list.html">小组</a>
+                </div>
+            </li>
+            <li><a href="app.html">APP</a></li>
+            <li><a href="app.html">无障碍</a></li>
+        </ul>
+
+        <div class="luo_ix_right">
+            <a class="luo_ix_ic" href="app.html" title="客服" aria-label="客服"><i class="iconfont icon-faxian"></i></a>
+            <a class="luo_ix_ic" href="app.html" title="下载" aria-label="下载"><i class="iconfont icon-gengduo"></i></a>
+            <a class="luo_ix_ic" href="profile.html" title="收藏" aria-label="收藏"><i class="iconfont icon-wode"></i></a>
+            <a class="txt luo_header__login" href="login.html">登录</a>
+            <span class="luo_ix_split">|</span>
+            <a class="txt luo_header__reg" href="register.html">注册</a>
+        </div>
+    </div>
+</header>
+
+<div class="luo_ld_wrap">
+
+    <!-- 标题条 + 搜索 -->
+    <div class="luo_ld_bar clearfix">
+        <div class="luo_ld_title"><i class="luo_ld_title_ico"></i>当地游</div>
+        <div class="luo_ld_search">
+            <input id="luoLdKw" type="text" placeholder="请输入目的地 / 产品名称" autocomplete="off">
+            <button type="button" id="luoLdBtn" aria-label="搜索"><i class="iconfont icon-sousuotianchong"></i></button>
+        </div>
+    </div>
+
+    <!-- 品类导航 + 定制旅行 banner -->
+    <div class="luo_ld_top clearfix">
+        <div class="luo_ld_side">
+            <ul class="luo_ld_cat" id="luoLdCat">
+                <li data-group="国内">
+                    <h3>国内旅游</h3>
+                    <a href="destinations.html">四川</a><a href="destinations.html">丽江</a><a href="destinations.html">九寨沟</a>
+                    <a href="destinations.html">北京</a><a href="destinations.html">成都</a>
+                </li>
+                <li data-group="日韩">
+                    <h3>日本</h3>
+                    <a href="destinations.html">东京</a><a href="destinations.html">大阪</a><a href="destinations.html">京都</a>
+                    <a href="destinations.html">北海道</a><a href="destinations.html">冲绳</a>
+                </li>
+                <li data-group="东南亚">
+                    <h3>东南亚 泰国</h3>
+                    <a href="destinations.html">普吉岛</a><a href="destinations.html">清迈</a><a href="destinations.html">巴厘岛</a>
+                    <a href="destinations.html">新加坡</a>
+                </li>
+                <li data-group="港澳台">
+                    <h3>香港 澳门 台湾</h3>
+                    <a href="destinations.html">香港</a><a href="destinations.html">澳门</a><a href="destinations.html">中国台湾</a>
+                    <a href="destinations.html">垦丁</a><a href="destinations.html">花莲</a>
+                </li>
+                <li data-group="欧美">
+                    <h3>欧洲 法国 德国</h3>
+                    <a href="destinations.html">法国</a><a href="destinations.html">西班牙</a><a href="destinations.html">迪拜</a>
+                    <a href="destinations.html">意大利</a>
+                </li>
+                <li data-group="澳非">
+                    <h3>美洲 澳洲 非洲</h3>
+                    <a href="destinations.html">美国</a><a href="destinations.html">澳大利亚</a><a href="destinations.html">新西兰</a>
+                    <a href="destinations.html">摩洛哥</a>
+                </li>
+            </ul>
+        </div>
+        <div class="luo_ld_panel" id="luoLdPanel"><div class="luo_ld_panel_bd" id="luoLdPanelBd"></div></div>
+        <a class="luo_ld_banner" href="guide-list.html">
+            <div class="luo_ld_banner_in">
+                <h2>定制旅行</h2>
+                <p>想怎么玩，就怎么玩</p>
+                <span class="luo_ld_banner_btn">立即定制</span>
+            </div>
+            <div class="luo_ld_banner_tags">
+                <span><i></i>专属定制</span><span><i></i>自由随心</span><span><i></i>深度体验</span>
+            </div>
+        </a>
+    </div>
+
+    <!-- 品类图标条 -->
+    <ul class="luo_ld_navbar" id="luoLdNavbar">
+        <li class="luo_ld_c1 luo_is_on"><a href="javascript:;" data-type="全部"><i>热</i><span>最近热卖</span></a></li>
+        <li class="luo_ld_c2"><a href="javascript:;" data-type="一日游"><i>1</i><span>一日游</span></a></li>
+        <li class="luo_ld_c3"><a href="javascript:;" data-type="多日游"><i>多</i><span>多日游</span></a></li>
+        <li class="luo_ld_c1"><a href="javascript:;" data-type="户外活动"><i>山</i><span>户外活动</span></a></li>
+        <li class="luo_ld_c2"><a href="javascript:;" data-type="美食套餐"><i>食</i><span>美食套餐</span></a></li>
+        <li class="luo_ld_c5"><a href="javascript:;" data-type="演出展览"><i>演</i><span>演出展览</span></a></li>
+        <li class="luo_ld_c6"><a href="javascript:;" data-type="美食"><i>味</i><span>美食</span></a></li>
+        <li class="luo_ld_c4"><a href="javascript:;" data-type="接送机包车"><i>车</i><span>接送机包车</span></a></li>
+    </ul>
+
+    <!-- 正在热卖 -->
+    <div class="luo_ld_mod">
+        <div class="luo_ld_hd clearfix">
+            <h2>正在热卖</h2>
+            <ul class="luo_ld_tabs" id="luoLdTabs"></ul>
+        </div>
+        <ul class="luo_ld_cards clearfix" id="luoLdCards">
+            <li class="luo_ld_empty">正在加载…</li>
+        </ul>
+    </div>
+
+    <!-- 自由行攻略 -->
+    <div class="luo_ld_mod">
+        <div class="luo_ld_hd clearfix">
+            <h2>自由行攻略</h2>
+            <a class="luo_ld_more_link" href="guide-list.html" style="float:right;font-size:14px;color:#666">更多攻略 &gt;</a>
+        </div>
+        <ul class="luo_ld_gl clearfix" id="luoLdGuides"></ul>
+    </div>
+
+    <!-- 服务保障 -->
+    <div class="luo_ld_mod luo_ld_ensure">
+        <div class="luo_ld_hd luo_ld_hd--center"><h2>心若自由 行必无忧</h2></div>
+        <ul class="luo_ld_cols clearfix">
+            <li>
+                <span class="luo_ld_ico luo_ld_ico1"></span>
+                <h3>快速响应</h3>
+                <p>您旅行中的每一个疑问，都可以随时联系我们~</p>
+            </li>
+            <li>
+                <span class="luo_ld_ico luo_ld_ico2"></span>
+                <h3>全时中文</h3>
+                <p>境外旅行无需担心语言障碍，我们为您提供 24H 中文咨询服务</p>
+            </li>
+            <li>
+                <span class="luo_ld_ico luo_ld_ico3"></span>
+                <h3>免费退改</h3>
+                <p>旅行计划临时调整，请联系客服退改，详情请参照产品退改政策</p>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<footer class="luo_footer">
+    <div class="luo_container">
+        <p class="luo_footer__text">本页面为《高级网页设计I》课程实验作品，仅用于教学演示，版式参考自马蜂窝旅游网。</p>
+        <p class="luo_footer__text">学号：24001010409　姓名：罗亚博</p>
+    </div>
+</footer>
+
+<script src="js/luo_util.js"></script>
+<script src="js/luo_mock_data.js"></script>
+<script src="js/luo_mock.js"></script>
+<script src="js/luo_api.js"></script>
+<script src="js/luo_localdeals.js"></script>
+<script src="js/luo_ai.js"></script>
+</body>
+</html>

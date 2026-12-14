@@ -5043,7 +5043,7 @@ textarea {
 }
 
 /* ============================================================================
-   移动端预览：左下角入口 + 手机框
+   移动端预览：一个按钮切到满屏手机视图
    ============================================================================ */
 .luo_mview_btn {
     position: fixed;
@@ -5077,99 +5077,60 @@ textarea {
     height: 17px;
 }
 
+body.luo_is_previewing .luo_mview_btn {
+    display: none;
+}
+
 .luo_mview_mask {
     position: fixed;
     inset: 0;
     z-index: 999;
-    display: flex;
-    flex-direction: column;
+    display: none;
     align-items: center;
     justify-content: center;
-    gap: 14px;
-    background-color: rgba(16, 19, 26, 0.74);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s;
+    background-color: #e9ecf2;
 }
 
 .luo_mview_mask.luo_is_on {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-.luo_mview_head {
     display: flex;
-    align-items: center;
-    gap: 16px;
-    color: #fff;
-    font-size: 13px;
 }
 
-.luo_mview_head b {
-    font-weight: 500;
-    letter-spacing: 0.2px;
-}
-
-.luo_mview_sizes {
-    display: flex;
-    gap: 4px;
-    padding: 3px;
-    border-radius: 8px;
-    background-color: rgba(255, 255, 255, 0.12);
-}
-
-.luo_mview_sizes button {
-    padding: 3px 10px;
+.luo_mview_mask iframe {
+    width: 100%;
+    height: 100%;
     border: 0;
-    border-radius: 6px;
-    background: none;
-    color: rgba(255, 255, 255, 0.72);
-    font-size: 12px;
-    cursor: pointer;
+    background-color: #fff;
 }
 
-.luo_mview_sizes button.luo_is_on {
+/* 手机视图：按屏高换算宽度，铺满整屏，无设备边框 */
+.luo_mview_phone {
+    height: 100vh;
+    width: calc(100vh * 390 / 844);
+    max-width: 100vw;
     background-color: #fff;
-    color: #1c2130;
+    box-shadow: 0 0 0 1px rgba(20, 24, 34, 0.08);
 }
 
 .luo_mview_close {
-    width: 28px;
-    height: 28px;
+    position: fixed;
+    top: 14px;
+    right: 16px;
+    z-index: 1000;
+    height: 34px;
+    padding: 0 16px;
     border: 0;
-    border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    background-color: rgba(20, 24, 34, 0.86);
     color: #fff;
-    font-size: 13px;
+    font-size: 12.5px;
     cursor: pointer;
 }
 
 .luo_mview_close:hover {
-    background-color: rgba(255, 255, 255, 0.24);
+    background-color: rgba(20, 24, 34, 1);
 }
 
-.luo_mview_phone {
-    width: 390px;
-    height: 844px;
-    max-height: 78vh;
-    padding: 10px;
-    border-radius: 42px;
-    background-color: #101319;
-    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8);
-    transition: width 0.22s, height 0.22s;
-}
-
-.luo_mview_phone iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    border-radius: 32px;
-    background-color: #fff;
-}
-
-@media (max-width: 520px) {
+@media (max-width: 767px) {
     .luo_mview_btn {
         left: 12px;
         bottom: 16px;
@@ -5180,5 +5141,9 @@ textarea {
 
     .luo_mview_btn span {
         display: none;
+    }
+
+    .luo_mview_phone {
+        width: 100vw;
     }
 }

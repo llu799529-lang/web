@@ -90,10 +90,10 @@
         initScroll();
     }
 
-    /* ---------- 移动端预览：一键切到 390x844 手机视图 ---------- */
+    /* ---------- 移动端预览：一点即切，满屏手机视图 ---------- */
     function initMobilePreview() {
-        if (window.self !== window.top) return;            /* 预览框内不再注入 */
-        if (document.body && document.body.dataset && document.body.dataset.page) return;  /* 后台不注入 */
+        if (window.self !== window.top) return;
+        if (document.body && document.body.dataset && document.body.dataset.page) return;
 
         var btn = document.createElement('button');
         btn.className = 'luo_mview_btn';
@@ -103,126 +103,30 @@
 
         var mask = document.createElement('div');
         mask.className = 'luo_mview_mask';
-        mask.innerHTML =
-            '<div class="luo_mview_head">'
-            + '<b>移动端预览 · 390 × 844</b>'
-            + '<div class="luo_mview_sizes">'
-            + '<button type="button" data-w="390" class="luo_is_on">390</button>'
-            + '<button type="button" data-w="414">414</button>'
-            + '<button type="button" data-w="768">768</button>'
-            + '</div>'
-            + '<button type="button" class="luo_mview_close" aria-label="关闭预览">✕</button>'
-            + '</div>'
-            + '<div class="luo_mview_phone"><iframe title="移动端预览" loading="lazy"></iframe></div>';
+        mask.innerHTML = '<button type="button" class="luo_mview_close" aria-label="退出手机预览">退出手机预览</button>'
+            + '<div class="luo_mview_phone"><iframe title="手机预览"></iframe></div>';
         document.body.appendChild(mask);
 
-        var phone = mask.querySelector('.luo_mview_phone');
         var frame = mask.querySelector('iframe');
-        var title = mask.querySelector('b');
 
         function open() {
-            frame.src = location.pathname + location.search + location.hash;
+            frame.src = location.pathname + location.search;
             mask.classList.add('luo_is_on');
             document.documentElement.style.overflow = 'hidden';
+            document.body.classList.add('luo_is_previewing');
         }
 
         function close() {
             mask.classList.remove('luo_is_on');
-            frame.src = 'about:blank';
+            document.body.classList.remove('luo_is_previewing');
             document.documentElement.style.overflow = '';
+            frame.src = 'about:blank';
         }
 
         btn.addEventListener('click', open);
         mask.querySelector('.luo_mview_close').addEventListener('click', close);
-        mask.addEventListener('click', function (e) {
-            if (e.target === mask) close();
-        });
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape' && mask.classList.contains('luo_is_on')) close();
-        });
-
-        Array.prototype.forEach.call(mask.querySelectorAll('.luo_mview_sizes button'), function (b) {
-            b.addEventListener('click', function () {
-                Array.prototype.forEach.call(mask.querySelectorAll('.luo_mview_sizes button'), function (x) {
-                    x.classList.remove('luo_is_on');
-                });
-                b.classList.add('luo_is_on');
-                var w = Number(b.dataset.w) || 390;
-                phone.style.width = w + 'px';
-                phone.style.height = Math.min(844, Math.round(w / 390 * 844)) + 'px';
-                title.textContent = '移动端预览 · ' + w + ' × ' + Math.round(w / 390 * 844);
-            });
-        });
-    }
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initMobilePreview);
-    } else {
-        initMobilePreview();
-    }
-
-    /* ---------- 移动端预览：一键切到 390x844 手机视图 ---------- */
-    function initMobilePreview() {
-        if (window.self !== window.top) return;            /* 预览框内不再注入 */
-        if (document.body && document.body.dataset && document.body.dataset.page) return;  /* 后台不注入 */
-
-        var btn = document.createElement('button');
-        btn.className = 'luo_mview_btn';
-        btn.type = 'button';
-        btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="18.4" r="0.9" fill="currentColor"/></svg><span>手机预览</span>';
-        document.body.appendChild(btn);
-
-        var mask = document.createElement('div');
-        mask.className = 'luo_mview_mask';
-        mask.innerHTML =
-            '<div class="luo_mview_head">'
-            + '<b>移动端预览 · 390 × 844</b>'
-            + '<div class="luo_mview_sizes">'
-            + '<button type="button" data-w="390" class="luo_is_on">390</button>'
-            + '<button type="button" data-w="414">414</button>'
-            + '<button type="button" data-w="768">768</button>'
-            + '</div>'
-            + '<button type="button" class="luo_mview_close" aria-label="关闭预览">✕</button>'
-            + '</div>'
-            + '<div class="luo_mview_phone"><iframe title="移动端预览" loading="lazy"></iframe></div>';
-        document.body.appendChild(mask);
-
-        var phone = mask.querySelector('.luo_mview_phone');
-        var frame = mask.querySelector('iframe');
-        var title = mask.querySelector('b');
-
-        function open() {
-            frame.src = location.pathname + location.search + location.hash;
-            mask.classList.add('luo_is_on');
-            document.documentElement.style.overflow = 'hidden';
-        }
-
-        function close() {
-            mask.classList.remove('luo_is_on');
-            frame.src = 'about:blank';
-            document.documentElement.style.overflow = '';
-        }
-
-        btn.addEventListener('click', open);
-        mask.querySelector('.luo_mview_close').addEventListener('click', close);
-        mask.addEventListener('click', function (e) {
-            if (e.target === mask) close();
-        });
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && mask.classList.contains('luo_is_on')) close();
-        });
-
-        Array.prototype.forEach.call(mask.querySelectorAll('.luo_mview_sizes button'), function (b) {
-            b.addEventListener('click', function () {
-                Array.prototype.forEach.call(mask.querySelectorAll('.luo_mview_sizes button'), function (x) {
-                    x.classList.remove('luo_is_on');
-                });
-                b.classList.add('luo_is_on');
-                var w = Number(b.dataset.w) || 390;
-                phone.style.width = w + 'px';
-                phone.style.height = Math.min(844, Math.round(w / 390 * 844)) + 'px';
-                title.textContent = '移动端预览 · ' + w + ' × ' + Math.round(w / 390 * 844);
-            });
         });
     }
 

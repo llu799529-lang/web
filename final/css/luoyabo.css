@@ -5226,7 +5226,7 @@ body.luo_is_previewing .luo_mview_btn {
 .luo_ld_dl dd .luo_ld_split { display: inline-block; margin: 0 6px; width: 1px; height: 10px; background: #e6e6e6; vertical-align: middle; }
 
 .luo_ld_banner {
-    float: right; width: 730px; height: 401px; position: relative; overflow: hidden;
+    display: block; float: right; width: 730px; height: 401px; position: relative; overflow: hidden;
     background: #d9e6ef url("../images/banner.jpg") center/cover no-repeat;
 }
 .luo_ld_banner::after {
@@ -5442,16 +5442,21 @@ body.luo_is_previewing .luo_mview_btn {
     .luo_ld_search input { width: auto; flex: 1; height: 36px; }
     .luo_ld_search button { height: 36px; }
     .luo_ld_side { float: none; width: 100%; }
-    .luo_ld_cat { display: flex; overflow-x: auto; border-bottom: 2px solid var(--luo_orange); padding-bottom: 0; }
-    .luo_ld_cat li { flex: 0 0 150px; height: auto; padding: 10px 12px; }
+    .luo_ld_cat { display: flex; flex-wrap: wrap; overflow: visible; border-bottom: 0; padding-bottom: 2px; }
+    .luo_ld_cat li { flex: 0 0 50%; height: auto; padding: 10px 12px; box-sizing: border-box; border-bottom: 1px solid #f1f1f1; }
+    .luo_ld_cat li:nth-child(2n) { border-left: 1px solid #f1f1f1; }
+    .luo_ld_cat li h3 { font-size: 15px; }
     .luo_ld_cat li::before, .luo_ld_cat li::after { display: none; }
     .luo_ld_cat li.luo_is_on { margin: 0; border: 0; border-bottom: 2px solid var(--luo_orange); }
     .luo_ld_cat li a { float: none; display: inline-block; margin-right: 6px; }
     .luo_ld_panel { position: static; width: auto; min-height: 0; margin: 10px 0 0; }
-    .luo_ld_banner { float: none; width: 100%; height: 190px; margin-top: 12px; }
-    .luo_ld_banner_in { left: 20px; top: 34px; }
-    .luo_ld_banner_in h2 { font-size: 24px; }
-    .luo_ld_banner_tags { left: 20px; bottom: 14px; }
+    .luo_ld_banner { float: none; width: 100%; height: 214px; margin-top: 12px; }
+    .luo_ld_banner_in { left: 20px; top: 26px; }
+    .luo_ld_banner_in h2 { margin-bottom: 6px; font-size: 24px; }
+    .luo_ld_banner_in p { margin-bottom: 14px; font-size: 14px; }
+    .luo_ld_banner_btn { height: 36px; line-height: 36px; padding: 0 22px; font-size: 14px; }
+    .luo_ld_banner_tags { left: 20px; bottom: 10px; }
+    .luo_ld_banner_tags span { margin-right: 16px; font-size: 12px; }
     .luo_ld_navbar { height: auto; flex-wrap: wrap; }
     .luo_ld_navbar li { flex: 0 0 25%; height: 92px; }
     .luo_ld_navbar li a { height: 92px; }

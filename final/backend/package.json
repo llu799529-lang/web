@@ -2,7 +2,7 @@
   "name": "luoyabo-travel",
   "version": "1.0.0",
   "private": true,
-  "description": "行迹 · 旅行攻略社区 · 高级网页设计I 大作业",
+  "description": "马蜂窝 · 旅行攻略社区 · 高级网页设计I 大作业",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",

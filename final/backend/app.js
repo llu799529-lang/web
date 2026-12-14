@@ -49,5 +49,5 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(PORT, () => {
-    console.log(`[luo] 行迹 · 旅行攻略社区已启动 http://localhost:${PORT}`);
+    console.log(`[luo] 马蜂窝 · 旅行攻略社区已启动 http://localhost:${PORT}`);
 });

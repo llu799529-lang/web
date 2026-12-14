@@ -1,334 +1,202 @@
+<!-- 姓名：luoyabo | 学号：409 | 时间：2026-12-06 | 大模型：DeepSeek-V4.1-Flash -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>高级网页设计 · 课堂练习索引</title>
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <!--
-      作者：lyb
-      建立时间：2026-10-26
-      最后更新：2026-11-04
-      使用的大模型：DeepSeek-V4.1-Flash
-      功能名称：课堂练习总入口（web 目录下 25 个作品按讲次分组汇总，另附 3 个非作品文件）
-    -->
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            min-height: 100vh;
-            padding: 48px 24px 64px;
-            background: #f5f6f8;
-            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-            color: #1f2329;
-        }
-
-        .wrap { max-width: 1080px; margin: 0 auto; }
-
-        h1 { font-size: 28px; font-weight: 600; letter-spacing: .5px; }
-
-        .sub { margin-top: 10px; font-size: 14px; line-height: 1.9; color: #646a73; }
-
-        .meta {
-            margin-top: 14px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            font-size: 12.5px;
-            color: #8a9099;
-        }
-
-        .meta span {
-            padding: 4px 10px;
-            border-radius: 999px;
-            background: #eef1f6;
-        }
-
-        .gh {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 5px 12px;
-            border-radius: 999px;
-            background: #1f2329;
-            color: #fff;
-            font-size: 12.5px;
-            text-decoration: none;
-            transition: background .18s, transform .18s;
-        }
-
-        .gh:hover { background: #000; transform: translateY(-1px); }
-
-        /* ---------- 分组 ---------- */
-        .group { margin-top: 36px; }
-
-        .group h2 {
-            display: flex;
-            align-items: baseline;
-            gap: 10px;
-            font-size: 15px;
-            font-weight: 600;
-            color: #3d4653;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #e5e6eb;
-        }
-
-        .group h2 em {
-            font-style: normal;
-            font-size: 12px;
-            font-weight: 400;
-            color: #a0a6ad;
-        }
-
-        .group h2 .cnt {
-            margin-left: auto;
-            font-family: Consolas, monospace;
-            font-size: 11.5px;
-            color: #b0b6bd;
-            font-weight: 400;
-        }
-
-        .list {
-            margin-top: 16px;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
-            gap: 12px;
-        }
-
-        .item {
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            padding: 15px 16px 14px;
-            background: #fff;
-            border: 1px solid #e5e6eb;
-            border-radius: 12px;
-            text-decoration: none;
-            color: #1f2329;
-            transition: box-shadow .18s, transform .18s, border-color .18s;
-        }
-
-        .item:hover {
-            border-color: #1d6fe0;
-            box-shadow: 0 8px 22px rgba(29, 111, 224, .12);
-            transform: translateY(-2px);
-        }
-
-        .item .no {
-            display: inline-block;
-            align-self: flex-start;   /* 不写这句，flex 会把它拉成整条横条 */
-            margin-bottom: 8px;
-            padding: 2px 8px;
-            border-radius: 6px;
-            background: #e8f3ff;
-            color: #1d6fe0;
-            font-family: Consolas, monospace;
-            font-size: 11px;
-            font-weight: 600;
-        }
-
-        .item.dark .no { background: #1f2329; color: #fff; }
-
-        .item b { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.5; }
-
-        .item span.d { display: block; margin-top: 6px; font-size: 12.5px; line-height: 1.65; color: #8a9099; }
-
-        .item span.path {
-            display: block;
-            margin-top: auto;
-            padding-top: 9px;
-            border-top: 1px dashed #f0f1f3;
-            font-family: Consolas, monospace;
-            font-size: 11px;
-            color: #c3c8cf;
-            word-break: break-all;
-        }
-
-        /* ---------- 其他文件 ---------- */
-        .other .item {
-            background: #fafbfc;
-            border-style: dashed;
-        }
-
-        .other .item .no { background: #eef1f6; color: #8a9099; }
-
-        footer {
-            margin-top: 50px;
-            padding-top: 20px;
-            border-top: 1px solid #e5e6eb;
-            font-size: 12.5px;
-            color: #a0a6ad;
-        }
-
-        @media (max-width: 620px) {
-            .list { grid-template-columns: 1fr; }
-        }
-    </style>
+    <link rel="icon" href="favicon.ico?v=2" sizes="any">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
+    <meta name="theme-color" content="#ff9d00">
+    <meta name="description" content="马蜂窝是旅行攻略社区：14 个目的地、22 篇真实游记，支持关键词搜索、收藏、评论与 AI 行程助手（识图 / 语音）。">
+    <meta name="keywords" content="旅行攻略,游记,目的地,行程规划,马蜂窝">
+    <meta property="og:title" content="马蜂窝 · 旅行攻略社区｜目的地攻略、游记与 AI 行程助手">
+    <meta property="og:description" content="马蜂窝是旅行攻略社区：14 个目的地、22 篇真实游记，支持关键词搜索、收藏、评论与 AI 行程助手（识图 / 语音）。">
+    <meta property="og:type" content="website">
+        <title>旅游攻略,自由行,自助游攻略,旅游社交分享网站 - 马蜂窝</title>
+    <!-- luoyabo | 409 | 2026-12-06 | DeepSeek-V4.1-Flash -->
+    <link rel="stylesheet" href="css/luoyabo.css?v=20261214b">
 </head>
 <body>
-<div class="wrap">
-    <h1>高级网页设计 · 课堂练习</h1>
-    <p class="sub">
-        把做过的网页作品都收在这一页：web 根目录的 HTML/CSS 练习、js 文件夹的 JavaScript 练习（14-2 到 18-8）、
-        test 文件夹的课堂测试（0-9）、两个课程大作业，以及全栈项目（Node.js + Express + MySQL）。
-        点卡片直接打开，底部那行小字是文件路径。
-    </p>
-    <div class="meta">
-        <a class="gh" href="https://github.com/llu799529-lang/web" target="_blank" rel="noopener">
-            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-            在 GitHub 上查看
-        </a>
-        <span>64 个页面</span>
-        <span>10 个专题</span>
-        <span>最后整理 2026-11-09</span>
+
+<!-- ============ 头部 ============ -->
+<header class="luo_ix_hd">
+    <div class="luo_ix_hd_wrap">
+        <a class="luo_ix_logo" href="index.html" title="马蜂窝自由行">马蜂窝</a>
+
+        <ul class="luo_ix_nav">
+            <li class="luo_is_on"><a href="index.html">首页</a></li>
+            <li><a href="destinations.html">目的地</a></li>
+            <li>
+                <a href="localdeals.html">去旅行<i class="luo_ix_caret"></i></a>
+                <div class="luo_ix_drop">
+                    <a href="localdeals.html">当地游</a>
+                    <a href="localdeals.html">自由行</a>
+                    <a href="localdeals.html">跟团游</a>
+                </div>
+            </li>
+            <li><a href="destinations.html">订酒店</a></li>
+            <li>
+                <a href="guide-list.html">社区<i class="luo_ix_caret"></i></a>
+                <div class="luo_ix_drop">
+                    <a href="guide-list.html">蜂首俱乐部</a>
+                    <a href="guide-list.html">小组</a>
+                </div>
+            </li>
+            <li><a href="app.html">APP</a></li>
+            <li><a href="app.html">无障碍</a></li>
+        </ul>
+
+        <div class="luo_ix_right">
+            <a class="luo_ix_ic" href="about.html" title="客服" aria-label="客服"><i class="iconfont icon-faxian"></i></a>
+            <a class="luo_ix_ic" href="about.html" title="下载" aria-label="下载"><i class="iconfont icon-gengduo"></i></a>
+            <a class="luo_ix_ic" href="profile.html" title="收藏" aria-label="收藏"><i class="iconfont icon-wode"></i></a>
+            <a class="txt luo_header__login" href="login.html">登录</a>
+            <span class="luo_ix_split">|</span>
+            <a class="txt luo_header__reg" href="register.html">注册</a>
+        </div>
     </div>
+</header>
 
-    <!-- ============ 一 ============ -->
-    <section class="group">
-        <h2>一、基础与表单 <em>第 2 - 4 讲</em><span class="cnt">7 个</span></h2>
-        <div class="list">
-            <a class="item" href="2.html"><span class="no">2</span><b>基础页面</b><span class="d">HTML 文档结构、标题、段落、图片、链接</span><span class="path">2.html</span></a>
-            <a class="item" href="2-2.html"><span class="no">2-2</span><b>页面练习</b><span class="d">按效果图写的静态页面</span><span class="path">2-2.html</span></a>
-            <a class="item" href="3.html"><span class="no">3</span><b>表单示例</b><span class="d">文本框、密码、单选、复选、下拉、日期、文件上传</span><span class="path">3.html</span></a>
-            <a class="item" href="3-1.html"><span class="no">3-1</span><b>层叠样式表</b><span class="d">三种引入方式的对比</span><span class="path">3-1.html</span></a>
-            <a class="item" href="4.html"><span class="no">4</span><b>页面练习</b><span class="d">选择器、背景、边框、文字排版综合练习</span><span class="path">4.html</span></a>
-            <a class="item" href="盒子.html"><span class="no">4</span><b>盒子模型</b><span class="d">content / padding / border / margin 四层关系</span><span class="path">盒子.html</span></a>
+<!-- ============ 首屏 ============ -->
+<div class="luo_ix_focus" id="luoFocus">
+        <div class="luo_ix_slide luo_is_on" data-i="1">
+            <a href="guide-detail.html?id=1"><img src="images/mfw/hero-1.webp" alt="" decoding="async" fetchpriority="high"></a>
+            <a class="luo_ix_title" href="guide-detail.html?id=1">
+                <div class="luo_ix_date"><span class="luo_day">6</span>/Dec.2026</div>
+                <h3>我的阿勒泰 ●  十日冰雪童话梦 不思量 自难忘</h3>
+            </a>
+            <p class="luo_ix_info"><a href="destinations.html">图片来自于阿勒泰</a>，此目的地共收藏了<a href="guide-list.html">1337647</a>张阿勒泰图片。本片由风之七彩荣誉出品！</p>
         </div>
-    </section>
-
-    <!-- ============ 二 ============ -->
-    <section class="group">
-        <h2>二、层叠与布局 <em>第 5 - 8 讲</em><span class="cnt">3 个</span></h2>
-        <div class="list">
-            <a class="item" href="5.html/5.html"><span class="no">5</span><b>层叠与继承</b><span class="d">优先级计算、继承规则、同一元素多规则冲突</span><span class="path">5.html/5.html</span></a>
-            <a class="item" href="7.html"><span class="no">7</span><b>Flex 布局</b><span class="d">四组对齐方式示例</span><span class="path">7.html</span></a>
-            <a class="item" href="8.html"><span class="no">8</span><b>Flex 布局进阶</b><span class="d">四组示例 + 三个长方形框带文字</span><span class="path">8.html</span></a>
+        <div class="luo_ix_slide" data-i="2">
+            <a href="guide-detail.html?id=2"><img src="images/mfw/hero-2.webp" alt=""></a>
+            <a class="luo_ix_title" href="guide-detail.html?id=2">
+                <div class="luo_ix_date"><span class="luo_day">5</span>/Dec.2026</div>
+                <h3>冰岛9日｜当天幕炸裂，我看见了宇宙的浪漫</h3>
+            </a>
+            <p class="luo_ix_info"><a href="destinations.html">图片来自于冰岛</a>，此目的地共收藏了<a href="guide-list.html">131702</a>张冰岛图片。本片由喝长岛冰茶的糯米荣誉出品！</p>
         </div>
-    </section>
-
-    <!-- ============ 三 ============ -->
-    <section class="group">
-        <h2>三、过渡与动画 <em>第 9 - 11 讲 · 含 10 月 8 日课堂任务</em><span class="cnt">8 个</span></h2>
-        <div class="list">
-            <a class="item" href="9.html"><span class="no">9</span><b>transition 过渡</b><span class="d">卡片 hover 放大、阴影、圆角过渡</span><span class="path">9.html</span></a>
-            <a class="item" href="10.html"><span class="no">10</span><b>CSS 动画 · 变色盒子</b><span class="d">@keyframes 让背景色循环变化</span><span class="path">10.html</span></a>
-            <a class="item" href="10/8/1.html"><span class="no">10-1</span><b>变色盒子</b><span class="d">10 月 8 日课堂任务一</span><span class="path">10/8/1.html</span></a>
-            <a class="item" href="10/8/2.html"><span class="no">10-2</span><b>幻灯片</b><span class="d">图片轮播切换效果</span><span class="path">10/8/2.html</span></a>
-            <a class="item" href="10/8/3.html"><span class="no">10-3</span><b>媒体查询 · rem 全屏盒子</b><span class="d">rem 单位铺满整屏，随视口缩放</span><span class="path">10/8/3.html</span></a>
-            <a class="item" href="10/8/4.html"><span class="no">10-4</span><b>媒体查询 · 8 盒子响应式</b><span class="d">八个方块随屏幕宽度重新排列</span><span class="path">10/8/4.html</span></a>
-            <a class="item" href="10/8/11-1.html"><span class="no">11-1</span><b>CSS 长度单位</b><span class="d">px / em / rem / vw / vh / % / cm / mm / pt 九种单位对照</span><span class="path">10/8/11-1.html</span></a>
-            <a class="item" href="10/8/11-2.html"><span class="no">11-2</span><b>CSS3 3D 动画</b><span class="d">旋转立方体、3D 魔方、跳跃球</span><span class="path">10/8/11-2.html</span></a>
+        <div class="luo_ix_slide" data-i="3">
+            <a href="guide-detail.html?id=3"><img src="images/mfw/hero-3.webp" alt="" loading="lazy" decoding="async"></a>
+            <a class="luo_ix_title" href="guide-detail.html?id=3">
+                <div class="luo_ix_date"><span class="luo_day">4</span>/Dec.2026</div>
+                <h3>不止西湖｜在杭20年，我用日常绘成了『杭州漫游指南』</h3>
+            </a>
+            <p class="luo_ix_info"><a href="destinations.html">图片来自于杭州</a>，此目的地共收藏了<a href="guide-list.html">1483582</a>张杭州图片。本片由不知名的qwert荣誉出品！</p>
         </div>
-    </section>
-
-    <!-- ============ 四 ============ -->
-    <section class="group">
-        <h2>四、图标专题 <em>10 月 15 日 / 10 月 19 日</em><span class="cnt">5 个</span></h2>
-        <div class="list">
-            <a class="item" href="10/15/index.html"><span class="no">图标</span><b>CSS Icon · luoyabo</b><span class="d">纯 CSS 绘制图标综合页</span><span class="path">10/15/index.html</span></a>
-            <a class="item" href="10/19/13-1.html"><span class="no">13-1</span><b>Font Awesome</b><span class="d">第三方字体图标的引入与使用</span><span class="path">10/19/13-1.html</span></a>
-            <a class="item" href="10/19/13-2.html"><span class="no">13-2</span><b>Lucide</b><span class="d">SVG 图标库，改 currentColor 换色</span><span class="path">10/19/13-2.html</span></a>
-            <a class="item" href="10/19/13-3.html"><span class="no">13-3</span><b>iconfont 字体图标下导航</b><span class="d">用字体图标做底部导航栏</span><span class="path">10/19/13-3.html</span></a>
-            <a class="item" href="10/19/13-4.html"><span class="no">13-4</span><b>iconfont SVG 下导航</b><span class="d">同样式改用内联 SVG 实现</span><span class="path">10/19/13-4.html</span></a>
+        <div class="luo_ix_slide" data-i="4">
+            <a href="guide-detail.html?id=4"><img src="images/mfw/hero-4.webp" alt="" loading="lazy" decoding="async"></a>
+            <a class="luo_ix_title" href="guide-detail.html?id=4">
+                <div class="luo_ix_date"><span class="luo_day">3</span>/Dec.2026</div>
+                <h3>晋北环线自驾千里丨一场关于三十处“国宝”的“朝圣”之旅</h3>
+            </a>
+            <p class="luo_ix_info"><a href="destinations.html">图片来自于大同</a>，此目的地共收藏了<a href="guide-list.html">240232</a>张大同图片。本片由深绿荣誉出品！</p>
         </div>
-    </section>
-
-    <!-- ============ 五 ============ -->
-    <section class="group">
-        <h2>五、图像解决方案 <em>10 月 22 日 · 实验报告对应作品</em><span class="cnt">2 个</span></h2>
-        <div class="list">
-            <a class="item" href="10/22/font.html"><span class="no">方案一</span><b>我的 · 字体图标方案</b><span class="d">音乐 App「我的」页面，22 个图标全部用 icon font</span><span class="path">10/22/font.html</span></a>
-            <a class="item" href="10/22/svg.html"><span class="no">方案二</span><b>我的 · SVG 方案</b><span class="d">同一页面的内联 SVG 实现，可无限缩放</span><span class="path">10/22/svg.html</span></a>
+        <div class="luo_ix_slide" data-i="5">
+            <a href="guide-detail.html?id=5"><img src="images/mfw/hero-5.webp" alt="" loading="lazy" decoding="async"></a>
+            <a class="luo_ix_title" href="guide-detail.html?id=5">
+                <div class="luo_ix_date"><span class="luo_day">2</span>/Dec.2026</div>
+                <h3>踏遍僧伽罗三朝｜我们的斯里兰卡，是菩提、野象与海龟</h3>
+            </a>
+            <p class="luo_ix_info"><a href="destinations.html">图片来自于斯里兰卡</a>，此目的地共收藏了<a href="guide-list.html">775752</a>张斯里兰卡图片。本片由Better me荣誉出品！</p>
         </div>
-    </section>
 
-    <!-- ============ 六 ============ -->
-    <section class="group">
-        <h2>六、综合页面 <em>课程总结</em><span class="cnt">1 个</span></h2>
-        <div class="list">
-            <a class="item" href="zy.html"><span class="no">综合</span><b>亚博 · 课堂实践</b><span class="d">把课程各阶段练习串起来的综合页</span><span class="path">zy.html</span></a>
+    <!-- canvas 粒子：飘雪 -->
+    <canvas class="luo_ix_snow" id="luoSnow"></canvas>
+
+    <ul class="luo_ix_thumbs" id="luoThumbs">
+            <li class="luo_is_on" data-i="1"><img src="images/mfw/thumb-1.webp" alt=""></li>
+            <li class="" data-i="2"><img src="images/mfw/thumb-2.webp" alt=""></li>
+            <li class="" data-i="3"><img src="images/mfw/thumb-3.webp" alt=""></li>
+            <li class="" data-i="4"><img src="images/mfw/thumb-4.webp" alt=""></li>
+            <li class="" data-i="5"><img src="images/mfw/thumb-5.webp" alt=""></li>
+    </ul>
+
+    <a class="luo_ix_more" href="guide-list.html">历历在目</a>
+
+    <div class="luo_ix_srch">
+        <div class="luo_ix_tabs" id="luoSTabs">
+            <span class="luo_is_on"><i></i>全部</span>
+            <span><i></i>酒店</span>
+            <span><i></i>目的地</span>
+            <span><i></i>去旅行</span>
         </div>
-    </section>
-
-    <!-- ============ 七 ============ -->
-    <section class="group">
-        <h2>七、JavaScript 练习 <em>14-2 ~ 18-8 · js 文件夹</em><span class="cnt">19 个</span></h2>
-        <div class="list">
-            <a class="item" href="js/18-7.html"><span class="no">18-7</span><b>Three.js 3D 图表</b><span class="d">3D 柱状图 + 3D 饼图，真实光照阴影，鼠标拖拽换视角</span><span class="path">js/18-7.html</span></a>
-            <a class="item" href="js/18-8.html"><span class="no">18-8</span><b>客服运营数据大屏</b><span class="d">1920×1080 等比缩放的深色大屏，6 个图表 + 4 个 KPI + 实时会话流</span><span class="path">js/18-8.html</span></a>
-            <a class="item" href="js/18-6.html"><span class="no">18-6</span><b>Mermaid 流程图与 ER 图</b><span class="d">智能客服业务流程图（flowchart）+ 数据模型 ER 图（erDiagram），可切深浅色、导出 SVG</span><span class="path">js/18-6.html</span></a>
-            <a class="item" href="js/18-4.html"><span class="no">18-4</span><b>ECharts 极坐标玫瑰线</b><span class="d">双值轴：角度 × 半径，八瓣曲线，可重播动画、切深浅色</span><span class="path">js/18-4.html</span></a>
-            <a class="item" href="js/18-5.html"><span class="no">18-5</span><b>ECharts 矩阵坐标系</b><span class="d">周一至周五 × 六个时段共 25 个格子，午休合并 Break，底部滑块联动</span><span class="path">js/18-5.html</span></a>
-            <a class="item" href="js/18-3.html"><span class="no">18-3</span><b>智能客服系统架构图（SVG）</b><span class="d">知识库建设 + RAG 检索 + 大模型生成，纯 SVG 绘制，可下载 .svg / 2 倍 PNG</span><span class="path">js/18-3.html</span></a>
-            <a class="item" href="js/18-1.html"><span class="no">18-1</span><b>Canvas 粒子网络动画</b><span class="d">粒子漂浮 + 就近连线 + 鼠标斥力，粒子数、连线距离、速度都能实时调</span><span class="path">js/18-1.html</span></a>
-            <a class="item" href="js/18-2.html"><span class="no">18-2</span><b>Canvas 电商系统架构图</b><span class="d">五层架构全靠 canvas 绘制，鼠标悬停看节点说明，可导出 PNG</span><span class="path">js/18-2.html</span></a>
-            <a class="item" href="js/14-2.html"><span class="no">14-2</span><b>六种基本数据类型</b><span class="d">number / string / boolean / undefined / null / object，配 typeof 实时结果</span><span class="path">js/14-2.html</span></a>
-            <a class="item" href="js/15-1.html"><span class="no">15-1</span><b>一百个盒子</b><span class="d">逢 7 规则：7 的倍数绿色、含 7 的蓝色，其余留白</span><span class="path">js/15-1.html</span></a>
-            <a class="item" href="js/15-2.html"><span class="no">15-2</span><b>程序结构 · 条件 · 循环</b><span class="d">顺序 / 分支 / 循环，if、switch、for、while、for...of 实例</span><span class="path">js/15-2.html</span></a>
-            <a class="item" href="js/16-1.html"><span class="no">16-1</span><b>数组的主要方法</b><span class="d">增删、查找、map / filter / reduce、排序，配格子图和可点的练习区</span><span class="path">js/16-1.html</span></a>
-            <a class="item" href="js/17-1.html"><span class="no">17-1</span><b>JSON 的结构与用法</b><span class="d">六种值、对象与字符串互转、和 JS 对象的区别、五个常见错误</span><span class="path">js/17-1.html</span></a>
-            <a class="item" href="js/17-2.html"><span class="no">17-2</span><b>调用接口展示数据</b><span class="d">fetch 跨域请求，商品列表点进去按 ID 取详情</span><span class="path">js/17-2.html</span></a>
-            <a class="item" href="js/17-3.html"><span class="no">17-3</span><b>商品列表</b><span class="d">dummyjson /products?limit=8，8 张商品卡</span><span class="path">js/17-3.html</span></a>
-            <a class="item" href="js/17-3-detail.html"><span class="no">17-3 详情</span><b>商品详情</b><span class="d">读地址栏的 id，单独请求 /products/{id}</span><span class="path">js/17-3-detail.html?id=1</span></a>
-            <a class="item" href="js/17-4.html"><span class="no">17-4</span><b>接口测试</b><span class="d">GET / POST / PUT / PATCH / DELETE，显示状态码、耗时、响应体和错误提示</span><span class="path">js/17-4.html</span></a>
-            <a class="item" href="js/17-5.html"><span class="no">17-5</span><b>两种定时器</b><span class="d">setTimeout 延时一次 / setInterval 循环执行，可取消、暂停</span><span class="path">js/17-5.html</span></a>
-            <a class="item" href="js/17-6.html"><span class="no">17-6</span><b>Promise / async 包饺子</b><span class="d">先买原料，再同时和面、和馅，时间轴看出并行省了多少</span><span class="path">js/17-6.html</span></a>
-        </div>
-    </section>
-
-    <!-- ============ 八 ============ -->
-    <section class="group">
-        <h2>八、课堂测试 <em>0 - 9 题 · test 文件夹</em><span class="cnt">10 个</span></h2>
-        <div class="list">
-            <a class="item" href="test/0.html"><span class="no">0</span><b>排行榜</b><span class="d">新闻 / 证券 / 理财 / 博客 四标签，前十名编号列表</span><span class="path">test/0.html</span></a>
-            <a class="item" href="test/1.html"><span class="no">1</span><b>点击排行</b><span class="d">点击排行 / 评论排行，序号加次数的两列信息</span><span class="path">test/1.html</span></a>
-            <a class="item" href="test/2.html"><span class="no">2</span><b>24小时点击排行</b><span class="d">实时点击 / 24小时排行，前三名带边框序号</span><span class="path">test/2.html</span></a>
-            <a class="item" href="test/3.html"><span class="no">3</span><b>新车上市表</b><span class="d">最新上市 / 即将上市，表格含时间、车型、售价</span><span class="path">test/3.html</span></a>
-            <a class="item" href="test/4.html"><span class="no">4</span><b>文学社科书城</b><span class="d">三栏布局：主编推荐 / 书墙（三分类）/ 订购榜</span><span class="path">test/4.html</span></a>
-            <a class="item" href="test/5.html"><span class="no">5</span><b>影视排行</b><span class="d">每日 / 每周 / 每月 / 全部，两列前十名</span><span class="path">test/5.html</span></a>
-            <a class="item" href="test/6.html"><span class="no">6</span><b>股票涨跌榜</b><span class="d">沪涨 / 沪跌 / 深涨 / 深跌，红涨绿跌四列表格</span><span class="path">test/6.html</span></a>
-            <a class="item" href="test/7.html"><span class="no">7</span><b>SUV 频道导购</b><span class="d">按价格区间切换，红色主标题加带日期的新闻列表</span><span class="path">test/7.html</span></a>
-            <a class="item" href="test/8.html"><span class="no">8</span><b>音乐手机频道</b><span class="d">行情 / 导购 / 新品 / 评测，蓝色标题列表</span><span class="path">test/8.html</span></a>
-            <a class="item" href="test/9.html"><span class="no">9</span><b>新闻标签页</b><span class="d">最新投诉 / 官方回应 / 追踪调查，红框标签</span><span class="path">test/9.html</span></a>
-        </div>
-    </section>
-
-    <!-- ============ 九 ============ -->
-    <section class="group">
-        <h2>九、课程大作业 <em>完整站点与项目</em><span class="cnt">3 个</span></h2>
-        <div class="list">
-            <a class="item" href="travel/index.html"><span class="no">网页元素设计</span><b>马蜂窝 · 旅游攻略仿站</b><span class="d">首页完整仿写：顶部导航、banner 轮播、六宫格分类、热门目的地、游记列表，配独立 style.css</span><span class="path">travel/index.html</span></a>
-            <a class="item" href="health/ll.html"><span class="no">三级项目</span><b>智能预防医学系统</b><span class="d">单文件大型项目页：Chart.js 图表、高德地图、登录注册与疫情数据都走 /api 接口 —— 静态托管下只有页面展示，接口部分需另起后端</span><span class="path">health/ll.html</span></a>
-            <a class="item" href="final/index.html"><span class="no">期末大作业</span><b>马蜂窝 · 旅行攻略社区（升级版）</b><span class="d">原生前端 12 页 + Express/MySQL 后端：首页、攻略列表、攻略详情、目的地、去旅行（当地游）、APP 下载、登录注册、个人中心、写游记，后台 5 页；其中首页、攻略列表、攻略详情、目的地、去旅行、APP 六页按马蜂窝原站版式还原。此处为静态演示版，接口由导出的 JSON 代替，登录后可看收藏与我的游记；真实数据库与 AI 速读/语音需按 README 在本地运行</span><span class="path">final/index.html</span></a>
-        </div>
-    </section>
-
-    <!-- ============ 十 ============ -->
-    <section class="group">
-        <h2>十、全栈项目 <em>Node.js + Express + MySQL · 2026-11-12</em><span class="cnt">6 个</span></h2>
-        <div class="list">
-            <a class="item" href="fullstack/frontend/index.html"><span class="no">10-1</span><b>全栈项目 · 首页</b><span class="d">姓名 / 学号 / 项目类别 + canvas 粒子背景 + 页面导航 + 运行状态；原生 HTML/CSS/JS，零第三方库</span><span class="path">fullstack/frontend/index.html</span></a>
-            <a class="item" href="fullstack/frontend/news.html"><span class="no">10-3</span><b>全栈项目 · 新闻列表</b><span class="d">新闻存在 MySQL 的 luo_news 表（12 条），页面显示接口地址与返回的 JSON，支持分类筛选与分页</span><span class="path">fullstack/frontend/news.html</span></a>
-            <a class="item" href="fullstack/frontend/gallery.html"><span class="no">10-4</span><b>全栈项目 · 图片列表</b><span class="d">12 张本地封面存在 luo_gallery 表，三列网格展示，点开可看大图</span><span class="path">fullstack/frontend/gallery.html</span></a>
-            <a class="item" href="fullstack/frontend/chat.html"><span class="no">10-5</span><b>全栈项目 · AI 聊天</b><span class="d">前端调 /api/chat，后端代理硅基流动 DeepSeek-V4-Flash；提示词与返回数据都打印在控制台（需本地后端）</span><span class="path">fullstack/frontend/chat.html</span></a>
-            <a class="item" href="fullstack/frontend/knowledge.html"><span class="no">10-6</span><b>全栈项目 · 校园知识库</b><span class="d">14 条校园知识存 luo_knowledge 表，页面标出接口端口 409；AI 聊天会按问题检索并注入提示词</span><span class="path">fullstack/frontend/knowledge.html</span></a>
-            <a class="item" href="fullstack/frontend/review.html"><span class="no">10-7</span><b>全栈项目 · 商业评论分析</b><span class="d">上传 Excel，大模型逐条判定好评/中评/差评，SVG 饼图看分布并挑出精选评论；根目录附 3 个模拟数据与模板</span><span class="path">fullstack/frontend/review.html</span></a>
-            <a class="item" href="fullstack/frontend/database.html"><span class="no">10-2</span><b>全栈项目 · 数据库连接测试</b><span class="d">输入 MySQL 账号密码真实连库：成功显示版本 / 当前用户 / 库列表，失败给中文原因与错误码 —— 静态托管下没有后端，需本地 run.bat 启动</span><span class="path">fullstack/frontend/database.html</span></a>
-        </div>
-    </section>
-
-    <!-- ============ 其他 ============ -->
-    <section class="group other">
-        <h2>附：非作品文件 <em>备份、第三方 demo、工具页，平时不用点</em><span class="cnt">3 个</span></h2>
-        <div class="list">
-            <a class="item" href="10%20-%20副本.html"><span class="no">副本</span><b>10.html 的副本</b><span class="d">与 10.html 内容完全相同，之前误存的备份</span><span class="path">10 - 副本.html</span></a>
-            <a class="item" href="font_5244698_svw4fsnowx8/demo_index.html"><span class="no">demo</span><b>iconfont 官方 Demo</b><span class="d">下载图标包时自带的演示页，不是自己写的</span><span class="path">font_5244698_svw4fsnowx8/demo_index.html</span></a>
-            <a class="item" href="_crops/cal.html"><span class="no">工具</span><b>日历裁剪工具</b><span class="d">做报告配图时临时用的截图裁剪页</span><span class="path">_crops/cal.html</span></a>
-        </div>
-    </section>
-
-    <footer>罗亚博 · 24001010409 · 计算机24004 · 页面共 65 个（web 根 25 + js 19 + test 10 + 大作业 4 + 全栈 7）</footer>
+        <form class="luo_ix_bar" id="luoSearch">
+            <input type="text" id="luoKw" placeholder="搜目的地/攻略/酒店/旅行特价" autocomplete="off">
+            <button type="submit" aria-label="搜索"><i class="iconfont icon-sousuotianchong"></i></button>
+        </form>
+    </div>
 </div>
+
+<!-- ============ 服务入口 ============ -->
+<div class="luo_ix_container luo_ix_entries">
+    <a class="luo_ix_entry luo_e_local" href="destinations.html"><div class="luo_ix_entry_t">当地游</div><div class="luo_ix_entry_s">最地道的玩法体验</div></a>
+    <a class="luo_ix_entry luo_e_sales" href="guide-list.html"><div class="luo_ix_entry_t">自由行</div><div class="luo_ix_entry_s">旅行就要更自在</div></a>
+    <a class="luo_ix_entry luo_e_group" href="guide-list.html"><div class="luo_ix_entry_t">跟团游</div><div class="luo_ix_entry_s">行程透明省心游</div></a>
+    <a class="luo_ix_entry luo_e_hotel" href="destinations.html"><div class="luo_ix_entry_t">订酒店</div><div class="luo_ix_entry_s">一键全网比价</div></a>
+    <a class="luo_ix_entry luo_e_visa" href="about.html"><div class="luo_ix_entry_t">签证</div><div class="luo_ix_entry_s">出签率高服务佳</div></a>
+    <a class="luo_ix_entry luo_e_ship" href="guide-list.html"><div class="luo_ix_entry_t">邮轮</div><div class="luo_ix_entry_s">移动的海上城堡</div></a>
+</div>
+
+<!-- ============ 广告位 ============ -->
+<div class="luo_ix_container luo_ix_promo">
+    <a href="guide-list.html"><img src="images/mfw/promo.webp" alt="定制旅行" loading="lazy" decoding="async"></a>
+</div>
+
+<!-- ============ 主体 ============ -->
+<div class="luo_ix_container luo_ix_body">
+    <aside class="luo_ix_aside">
+        <a class="luo_ix_safety" href="about.html"><img src="images/mfw/safety.webp" alt="出境游知识安全提示" loading="lazy" decoding="async"></a>
+
+        <div class="luo_ix_abox">
+            <h2 class="luo_ix_ahd">旅游攻略推荐</h2>
+            <a class="luo_ix_gitem" href="guide-detail.html?id=5">
+                <img src="images/mfw/gonglve.jpg" alt="" loading="lazy" decoding="async">
+                <h3>只知道彝族火把节？纳西火把节才是丽江古城最盛大的节日</h3>
+            </a>
+        </div>
+
+        <div class="luo_ix_abox">
+            <h2 class="luo_ix_ahd">马蜂窝旅游网最新资讯</h2>
+            <ul class="luo_ix_news">
+                    <li><span>04月07日</span><a href="guide-list.html">马蜂窝“云旅游”直播的攻与守</a></li>
+                    <li><span>04月01日</span><a href="guide-list.html">马蜂窝的“云上攻略”</a></li>
+                    <li><span>02月13日</span><a href="guide-list.html">陈罡：疫情下旅游业的坚守与“蝶变”</a></li>
+                    <li><span>02月06日</span><a href="guide-list.html">马蜂窝将直播间搬进苗寨</a></li>
+                    <li><span>09月28日</span><a href="guide-list.html">马蜂窝国庆百位领队出游偏好调查：超7成</a></li>
+                    <li><span>09月20日</span><a href="guide-list.html">马蜂窝发布国内旅游业趋势报告</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <section class="luo_ix_main">
+        <div class="luo_ix_fnav">
+            <ul class="luo_ix_ftabs" id="luoFTabs">
+                <li class="luo_is_on"><a href="javascript:;">热门游记</a></li>
+                <li><a href="javascript:;">最新发表</a></li>
+            </ul>
+            <a class="luo_ix_write" href="publish.html">写游记</a>
+        </div>
+
+        <div id="luoNotes">
+            <div class="luo_empty">正在加载游记…</div>
+        </div>
+
+        <div class="luo_pager" id="luoPager"></div>
+    </section>
+</div>
+
+<footer class="luo_footer">
+    <div class="luo_container">
+        <p class="luo_footer__text">本页面为《高级网页设计I》课程实验作品，仅用于教学演示，版式参考自马蜂窝旅游网。</p>
+        <p class="luo_footer__text">学号：24001010409　姓名：罗亚博</p>
+    </div>
+</footer>
+
+<script src="js/luo_util.js"></script>
+<script src="js/luo_mock_data.js"></script>
+<script src="js/luo_mock.js"></script>
+<script src="js/luo_api.js"></script>
+<script src="js/luo_home.js"></script>
+<script src="js/luo_ai.js"></script>
 </body>
 </html>

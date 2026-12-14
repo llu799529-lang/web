@@ -1,0 +1,130 @@
+<!-- 姓名：luoyabo | 学号：409 | 时间：2026-12-06 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <meta name="theme-color" content="#ff9d00">
+    <meta name="description" content="行迹项目说明、技术栈、使用条款与联系方式。">
+    <meta name="keywords" content="旅行攻略,游记,目的地,行程规划,行迹">
+    <meta property="og:title" content="关于行迹｜行迹旅行社区">
+    <meta property="og:description" content="行迹项目说明、技术栈、使用条款与联系方式。">
+    <meta property="og:type" content="website">
+        <title>关于本站 - 马蜂窝</title>
+    <!-- luoyabo | 409 | 2026-12-06 | DeepSeek-V4.1-Flash -->
+    <link rel="stylesheet" href="css/luoyabo.css">
+</head>
+<body>
+
+<header class="luo_ix_hd">
+    <div class="luo_ix_hd_wrap">
+        <a class="luo_ix_logo" href="index.html" title="马蜂窝自由行">马蜂窝</a>
+
+        <ul class="luo_ix_nav">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="destinations.html">目的地</a></li>
+            <li>
+                <a href="guide-list.html">去旅行<i class="luo_ix_caret"></i></a>
+                <div class="luo_ix_drop">
+                    <a href="guide-list.html">当地游</a>
+                    <a href="guide-list.html">自由行</a>
+                    <a href="guide-list.html">跟团游</a>
+                </div>
+            </li>
+            <li><a href="destinations.html">订酒店</a></li>
+            <li>
+                <a href="guide-list.html">社区<i class="luo_ix_caret"></i></a>
+                <div class="luo_ix_drop">
+                    <a href="guide-list.html">蜂首俱乐部</a>
+                    <a href="guide-list.html">小组</a>
+                </div>
+            </li>
+            <li><a href="about.html">APP</a></li>
+            <li><a href="about.html">无障碍</a></li>
+        </ul>
+
+        <div class="luo_ix_right">
+            <a class="luo_ix_ic" href="about.html" title="客服" aria-label="客服"><i class="iconfont icon-faxian"></i></a>
+            <a class="luo_ix_ic" href="about.html" title="下载" aria-label="下载"><i class="iconfont icon-gengduo"></i></a>
+            <a class="luo_ix_ic" href="profile.html" title="收藏" aria-label="收藏"><i class="iconfont icon-wode"></i></a>
+            <a class="txt luo_header__login" href="login.html">登录</a>
+            <span class="luo_ix_split">|</span>
+            <a class="txt luo_header__reg" href="register.html">注册</a>
+        </div>
+    </div>
+</header>
+
+<div class="luo_container">
+    <div class="luo_crumb">
+        <a href="index.html">首页</a><span>/</span>关于本站
+    </div>
+
+    <div class="luo_about">
+        <h2><i class="iconfont icon-faxian" style="margin-right:6px;color:#ff9d00"></i>项目说明</h2>
+        <p>本站为《高级网页设计 I》期末大作业。选题沿用前期四级项目的旅行方向，参考站为马蜂窝旅游网（www.mafengwo.cn）。</p>
+        <p>按要求，<b>首页、攻略列表页、攻略详情页</b>三页按参考站的原版结构做高精度还原：橙色导航（#ff9d00）、1100px 版心、大图首屏叠日期与标题、居中搜索条、六宫格服务入口、四列热门目的地、左侧攻略与资讯 + 右侧游记列表的两栏结构，以及 236×148 的图文横向卡片，全部与原站一致。</p>
+        <p>其余页面（目的地聚合与详情、登录、注册、个人中心、关于）为原创设计，但沿用同一套色彩、字号、圆角与间距规则，保证整站是同一个网站。</p>
+
+        <h2>页面清单</h2>
+        <table>
+            <thead>
+                <tr><th>页面</th><th>文件</th><th>类型</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>首页</td><td>index.html</td><td>还原马蜂窝</td></tr>
+                <tr><td>攻略列表</td><td>guide-list.html</td><td>还原马蜂窝</td></tr>
+                <tr><td>攻略详情</td><td>guide-detail.html?id=</td><td>还原马蜂窝（URL 传参）</td></tr>
+                <tr><td>目的地</td><td>destinations.html</td><td>原创</td></tr>
+                <tr><td>目的地详情</td><td>destination-detail.html?id=</td><td>原创（URL 传参）</td></tr>
+                <tr><td>登录 / 注册</td><td>login.html / register.html</td><td>原创</td></tr>
+                <tr><td>个人中心</td><td>profile.html</td><td>原创（需登录）</td></tr>
+                <tr><td>后台</td><td>admin/</td><td>原创（需管理员）</td></tr>
+            </tbody>
+        </table>
+
+        <h2>技术说明</h2>
+        <p>前端使用原生 HTML / CSS / JavaScript（ES6+），不使用任何框架与组件库，不引用任何 CDN。图标来自本地 iconfont 字体文件（<code>frontend/fonts</code>），位图素材存放在 <code>frontend/images</code>，全站只引用一个外部样式表 <code>css/luoyabo.css</code>。</p>
+        <p>后端为 Node.js + Express，按 MVC 分层（routes / controllers / middleware / config），端口 409；数据库 MySQL 8.0，五张表：目的地、攻略、用户、评论、收藏。所有接口以 <code>/api</code> 为前缀（共 40 个），统一返回 <code>{code, msg, message, data}</code>。密码使用 scrypt 加盐存储，登录后签发 HMAC 签名 token，后台接口未登录返回 401。</p>
+
+        <h2>大模型的使用</h2>
+        <p>攻略详情页提供「AI 速读」：后端读取该篇游记的标题、目的地、天数、花费与正文节选，调用 DeepSeek-V4-Flash 生成 90-130 字导读，帮助读者判断这篇是否适合自己。密钥仅存在于后端 <code>.env</code>，前端通过 <code>POST /api/guides/:id/ai</code> 间接调用，不会暴露。</p>
+
+        <h2>数据说明</h2>
+        <p>站内 14 个目的地、22 篇游记、18 条评论均为自建测试数据，游记正文由模板结合目的地信息生成，用于演示列表与详情的数据驱动渲染，不对应真实行程。</p>
+
+
+        <h2>账号与权限</h2>
+        <p>普通用户可以收藏游记、发表评论、发布自己的游记、修改昵称；管理员另外可以进入后台，对攻略、目的地、用户、评论四类数据做增删改查。<strong>未登录访问 <code>/api/admin/*</code> 一律返回 401</strong>，前端会自动跳转登录页。</p>
+        <p>演示账号：<code>luo_snow / 123456</code>（普通用户）、<code>luo_admin / admin123</code>（管理员）。密码以 scrypt 加盐哈希存储，数据库里不保存明文。</p>
+
+        <h2>隐私与免责</h2>
+        <p>本站为课程作业，不收集任何真实个人信息，注册信息仅保存在本地 MySQL 中；AI 对话内容只用于本次请求，不落库。所有目的地建议、预算与季节信息由模型生成或由测试数据构成，<strong>出行前请以官方渠道为准</strong>。</p>
+
+        <h2>更新日志</h2>
+        <ul>
+            <li>2026-12-10　补齐移动端单列布局；AI 助手支持识图、语音输入与语音播报；新增收藏、评论、发布游记与后台评论管理</li>
+            <li>2026-12-07　全站统一 <code>luo_</code> / <code>luo_adm_</code> 命名前缀，补齐数据库导出与接口文档</li>
+            <li>2026-12-06　首页、攻略列表、攻略详情按参考站重建，后台四页上线</li>
+        </ul>
+
+        <p style="margin-top:22px;color:#999;font-size:12.5px">luoyabo · 409 · 2026-12</p>
+    </div>
+</div>
+
+<footer class="luo_footer">
+    <div class="luo_container">
+        <p class="luo_footer__text">本页面为《高级网页设计I》课程实验作品，仅用于教学演示，版式参考自马蜂窝旅游网。</p>
+        <p class="luo_footer__text">学号：24001010409　姓名：罗亚博</p>
+    </div>
+</footer>
+
+<script src="js/luo_util.js"></script>
+<script src="js/luo_mock_data.js"></script>
+<script src="js/luo_mock.js"></script>
+<script src="js/luo_api.js"></script>
+<script src="js/luo_ai.js"></script>
+</body>
+</html>

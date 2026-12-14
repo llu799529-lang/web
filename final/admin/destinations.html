@@ -1,0 +1,98 @@
+<!-- 姓名：luoyabo | 学号：409 | 时间：2026-12-06 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <meta name="theme-color" content="#ff9d00">
+    <title>目的地管理 - 行迹后台</title>
+    <!-- luoyabo | 409 | 2026-12-06 | DeepSeek-V4.1-Flash -->
+    <link rel="stylesheet" href="../css/luoyabo.css">
+</head>
+<body data-page="dests">
+
+<div class="luo_adm_layout">
+    <aside class="luo_adm_aside">
+        <div class="luo_adm_brand">
+            <span class="luo_logo__mark">M</span>
+            <div><b>行迹后台</b><br><span>ADMIN 409</span></div>
+        </div>
+
+        <nav class="luo_adm_menu">
+            <div class="luo_adm_menu__group">数据</div>
+            <a href="index.html" data-nav="dashboard"><i class="iconfont icon-faxian"></i> 仪表盘</a>
+
+            <div class="luo_adm_menu__group">内容管理</div>
+            <a href="guides.html" data-nav="guides"><i class="iconfont icon-gengduo"></i> 攻略管理</a>
+            <a href="destinations.html" data-nav="dests"><i class="iconfont icon-faxian"></i> 目的地管理</a>
+            <a href="comments.html" data-nav="comments"><i class="iconfont icon-gengduo"></i> 评论管理</a>
+
+            <div class="luo_adm_menu__group">系统</div>
+            <a href="users.html" data-nav="users"><i class="iconfont icon-wode"></i> 用户管理</a>
+            <a href="../index.html"><i class="iconfont icon-fanhui"></i> 返回前台</a>
+        </nav>
+
+        <div class="luo_adm_aside__foot">
+            luoyabo · 409<br>高级网页设计 I 大作业
+        </div>
+    </aside>
+
+    <div class="luo_adm_main">
+        <div class="luo_adm_top">
+            <h1>目的地管理</h1>
+            <span class="luo_adm_top__crumb">内容管理 / 目的地</span>
+            <div class="luo_adm_top__right">
+                <span id="admWho">—</span>
+                <a href="../index.html">前台</a>
+            </div>
+        </div>
+
+        <div class="luo_adm_body">
+            <div class="luo_adm_toolbar">
+                <input type="text" id="admKw" placeholder="搜索目的地名称">
+                <button class="luo_btn" id="admSearchBtn">搜索</button>
+                <button class="luo_btn luo_is_primary" id="admAdd">+ 新增目的地</button>
+            </div>
+
+            <div class="luo_adm_table_wrap">
+                <table class="luo_adm_table">
+                    <thead>
+                        <tr><th>ID</th><th>封面</th><th>名称</th><th>区域</th><th>国家</th><th>最佳季节</th><th>天数</th><th>热度</th><th>攻略数</th><th>操作</th></tr>
+                    </thead>
+                    <tbody id="admTbody">
+                        <tr><td colspan="10" style="text-align:center;color:#9aa3b2;padding:32px">加载中…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="luo_adm_pager" id="admPager"></div>
+        </div>
+    </div>
+</div>
+
+<!-- 弹窗 -->
+<div class="luo_adm_modal" id="admModal">
+    <div class="luo_adm_dialog">
+        <div class="luo_adm_dialog__head">
+            <h3 id="admDialogTitle">编辑</h3>
+            <button id="admDialogClose" aria-label="关闭">✕</button>
+        </div>
+        <div class="luo_adm_dialog__body">
+            <form id="admForm"></form>
+        </div>
+        <div class="luo_adm_dialog__foot">
+            <button class="luo_btn" id="admCancel">取消</button>
+            <button class="luo_btn luo_is_primary" id="admSave">保存</button>
+        </div>
+    </div>
+</div>
+
+<script src="../js/luo_util.js"></script>
+<script src="../js/luo_api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

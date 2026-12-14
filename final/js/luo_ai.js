@@ -430,6 +430,23 @@
     });
     panel.querySelector('#luoAiRecStop').addEventListener('click', function () { stopRec(true); });
 
+    /* 静态演示用的预置回答（不是模型输出，页面会标注） */
+    function luoDemoAnswer(q) {
+        var head = '【静态演示 · 预置示例，非模型实时生成】\n\n';
+        if (/大理/.test(q)) {
+            return head +
+                'D1 古城—才村：上午大理古城（南门进、复兴路出），午饭人民路；下午骑行才村码头，日落回古城。\n' +
+                'D2 环海西路—喜洲：包车或骑行，龙龛码头→海舌公园→喜洲古镇，晚饭吃破酥粑粑和乳扇。\n' +
+                'D3 双廊—返程：上午双廊玉几岛，中午挖色镇吃饭，下午回下关坐车。\n\n' +
+                '预算：包车两天约 700—900 元，骑行租车 50—80 元/天；早晚温差大，带一件外套。\n\n' +
+                '要真正对话，请在本机按 README 启动后端（端口 409），前端会改为调用 /api/ai/chat。';
+        }
+        return head +
+            '这条是预置示例：静态站没有后端接口，所以不会产生模型回答。\n\n' +
+            '按攻略列表里的「天数 + 目的地」组合，一般这样排：第一天落地先逛近的，第二天走核心景点，第三天留半天机动再返程。\n\n' +
+            '要真跑模型：双击项目里的 start.bat（或 npm start）启动 409 端口的后端，再打开 http://127.0.0.1:409 ，AI 面板就会走 /api/ai/chat 实时生成。';
+    }
+
     /* ---------- 6. 发送 ---------- */
     async function send() {
         var text = input.value.trim();
@@ -456,6 +473,13 @@
 
         var payload = { messages: history.slice(-8), guideId: guideId };
         if (img) payload.image = img;
+
+        /* 静态托管（GitHub Pages）没有 /api/ai/chat：给出明确标注的预置示例，避免空白气泡 */
+        if (/\.github\.io$/i.test(location.hostname)) {
+            queue = luoDemoAnswer(text || '');
+            pump();
+            return;
+        }
 
         try {
             var res = await fetch('/api/ai/chat', {
@@ -514,6 +538,10 @@
                 if (typing || queue) return;
                 clearInterval(wait);
                 if (curEl) {
+                    if (!curEl.dataset.raw) {
+                        curEl.dataset.raw = '（没有返回内容：静态演示版需后端，或后端未启动）';
+                        curEl.innerHTML = fmt(curEl.dataset.raw);
+                    }
                     curEl.classList.remove('luo_is_typing');
                     var st = curEl.parentNode.querySelector('.luo_ai_tools');
                     if (st && curEl.dataset.raw) st.classList.add('luo_is_on');

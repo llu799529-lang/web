@@ -1,0 +1,5506 @@
+@charset "utf-8";
+
+/* ============================================================================
+   马蜂窝 · 旅行攻略社区  全站唯一外部样式表
+   luoyabo | 409 | 2026-12-06 | DeepSeek-V4.1-Flash
+   版式参考马蜂窝旅游网：首页 / 攻略列表 / 攻略详情 三页按原站结构还原，
+   其余页面沿用同一套色彩、字号与栅格规则原创。
+   ============================================================================ */
+
+/* ---------- 0. 本地图标字体（iconfont，来自 frontend/fonts） ---------- */
+@font-face {
+    font-family: "iconfont";
+    src: url("../fonts/iconfont.woff2") format("woff2"),
+         url("../fonts/iconfont.woff") format("woff"),
+         url("../fonts/iconfont.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+.iconfont {
+    font-family: "iconfont" !important;
+    font-size: 16px;
+    font-style: normal;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1;
+}
+
+.icon-fanhui:before { content: "\e626"; }
+.icon-faxian:before { content: "\e604"; }
+.icon-gengduo:before { content: "\e62e"; }
+.icon-sousuotianchong:before { content: "\e694"; }
+.icon-wode:before { content: "\e61b"; }
+
+/* ---------- 1. 全局变量 ---------- */
+:root {
+    --luo_orange: #ff9d00;
+    --luo_orange_deep: #f08a00;
+    --luo_text: #333333;
+    --luo_text_sub: #666666;
+    --luo_text_weak: #999999;
+    --luo_line: #ebebeb;
+    --luo_bg: #f5f5f5;
+    --luo_white: #ffffff;
+    --luo_radius: 4px;
+    --luo_container: 1000px;
+}
+
+/* ---------- 2. 全局重置 ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--luo_text);
+    background-color: var(--luo_bg);
+    -webkit-font-smoothing: antialiased;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    width: 100%;
+    border: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-weight: normal;
+}
+
+input,
+button,
+select,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
+    border: none;
+    outline: none;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* 通用容器：全站统一的版心宽度与居中方式 */
+.luo_container {
+    width: 100%;
+    max-width: var(--luo_container);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 通用按钮 */
+.luo_btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 16px;
+    border-radius: var(--luo_radius);
+    background-color: var(--luo_white);
+    border: 1px solid var(--luo_line);
+    color: var(--luo_text_sub);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.luo_btn:hover {
+    border-color: var(--luo_orange);
+    color: var(--luo_orange);
+}
+
+.luo_btn.luo_is_primary {
+    background-color: var(--luo_orange);
+    border-color: var(--luo_orange);
+    color: var(--luo_white);
+}
+
+.luo_btn.luo_is_primary:hover {
+    background-color: var(--luo_orange_deep);
+    border-color: var(--luo_orange_deep);
+    color: var(--luo_white);
+}
+
+.luo_empty {
+    padding: 46px 20px;
+    text-align: center;
+    color: var(--luo_text_weak);
+    font-size: 13px;
+    background-color: var(--luo_white);
+    border-radius: var(--luo_radius);
+}
+
+/* ---------- 3. 顶部导航 ---------- */
+.luo_header {
+    position: relative;
+    z-index: 10;
+    background-color: var(--luo_white);
+    border-bottom: 1px solid var(--luo_line);
+}
+
+.luo_header__inner {
+    display: flex;
+    align-items: center;
+    height: 60px;
+}
+
+/* 站点标识 */
+.luo_logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 28px;
+    flex-shrink: 0;
+}
+
+.luo_logo__mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: var(--luo_orange);
+    color: var(--luo_white);
+    font-size: 17px;
+    font-weight: 700;
+    font-style: italic;
+}
+
+.luo_logo__text {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--luo_text);
+}
+
+/* 主导航 */
+.luo_nav {
+    flex: 1;
+    min-width: 0;
+}
+
+.luo_nav__list {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.luo_nav__item a {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 60px;
+    padding: 0 14px;
+    font-size: 15px;
+    color: var(--luo_text);
+    transition: color 0.2s;
+}
+
+.luo_nav__item a:hover {
+    color: var(--luo_orange);
+}
+
+/* 当前页高亮：橙色实底 */
+.luo_nav__item--active a,
+.luo_nav__item--active a:hover {
+    background-color: var(--luo_orange);
+    color: var(--luo_white);
+}
+
+/* 下拉小三角 */
+.luo_caret {
+    width: 0;
+    height: 0;
+    border-left: 3px solid transparent;
+    border-right: 3px solid transparent;
+    border-top: 4px solid currentColor;
+    opacity: 0.6;
+}
+
+/* 右侧工具区 */
+.luo_header__tools {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    font-size: 13px;
+    color: var(--luo_text_sub);
+}
+
+.luo_tool {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--luo_line);
+    color: var(--luo_orange);
+    transition: background-color 0.2s;
+}
+
+.luo_tool:hover {
+    background-color: #fff7e8;
+}
+
+.luo_icon {
+    display: block;
+    width: 14px;
+    height: 14px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+.luo_icon--service {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9d00' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 14v-2a8 8 0 0116 0v2'/%3E%3Crect x='2' y='13' width='4' height='6' rx='1.5'/%3E%3Crect x='18' y='13' width='4' height='6' rx='1.5'/%3E%3C/svg%3E");
+}
+
+.luo_icon--download {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9d00' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 3v12M7 11l5 5 5-5M4 20h16'/%3E%3C/svg%3E");
+}
+
+.luo_icon--star {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9d00' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z'/%3E%3C/svg%3E");
+}
+
+.luo_header__line {
+    width: 1px;
+    height: 14px;
+    background-color: var(--luo_line);
+}
+
+.luo_header__login:hover,
+.luo_header__reg:hover {
+    color: var(--luo_orange);
+}
+
+.luo_header__split {
+    color: #dddddd;
+}
+
+.luo_header__user {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--luo_text_sub);
+}
+
+.luo_header__user:hover {
+    color: var(--luo_orange);
+}
+
+.luo_header__user .iconfont {
+    font-size: 14px;
+}
+
+/* ---------- 4. 首屏大图 ---------- */
+.luo_hero {
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+    background-color: #2b2b2b;
+}
+
+.luo_hero__bg {
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.4s;
+}
+
+/* 底部压暗，保证文字可读 */
+.luo_hero__mask {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.12) 40%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+.luo_hero__caption {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    width: 100%;
+    max-width: var(--luo_container);
+    padding: 0 20px;
+    transform: translateX(-50%);
+    color: var(--luo_white);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.luo_hero__date {
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+.luo_hero__title {
+    margin-top: 6px;
+    font-size: 17px;
+    letter-spacing: 0.5px;
+}
+
+/* 右侧竖排缩略图 */
+.luo_hero__thumbs {
+    position: absolute;
+    top: 70px;
+    right: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-right: -530px;
+}
+
+.luo_hero__thumb {
+    width: 82px;
+    height: 56px;
+    overflow: hidden;
+    border-radius: 2px;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    opacity: 0.9;
+    transition: opacity 0.2s, border-color 0.2s;
+    cursor: pointer;
+}
+
+.luo_hero__thumb:hover {
+    opacity: 1;
+}
+
+.luo_hero__thumb--active {
+    border-color: var(--luo_orange);
+    opacity: 1;
+}
+
+.luo_hero__thumb img {
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---------- 5. 搜索条（标签切换 + 输入框） ---------- */
+.luo_search {
+    position: absolute;
+    left: 50%;
+    bottom: 40px;
+    width: 560px;
+    transform: translateX(-50%);
+    border-radius: var(--luo_radius);
+    background-color: rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+}
+
+.luo_search__tabs {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 8px 16px 2px;
+}
+
+.luo_search__tab a,
+.luo_search__tab button {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.85);
+    background: transparent;
+    cursor: pointer;
+}
+
+/* 未选中项前面的小圆点 */
+.luo_search__tab a::before,
+.luo_search__tab button::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+.luo_search__tab--active a,
+.luo_search__tab--active button {
+    color: var(--luo_orange);
+}
+
+.luo_search__tab--active a::before,
+.luo_search__tab--active button::before {
+    background-color: var(--luo_orange);
+    border-color: var(--luo_orange);
+}
+
+.luo_search__form {
+    display: flex;
+    gap: 8px;
+    padding: 8px 10px 10px;
+}
+
+.luo_search__input {
+    flex: 1;
+    min-width: 0;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 2px;
+    background-color: var(--luo_white);
+    font-size: 13px;
+    color: var(--luo_text);
+}
+
+.luo_search__input::placeholder {
+    color: #bbbbbb;
+}
+
+.luo_search__btn {
+    width: 46px;
+    height: 36px;
+    border-radius: 2px;
+    background-color: var(--luo_orange);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M16.5 16.5L21 21'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.luo_search__btn:hover {
+    background-color: var(--luo_orange_deep);
+}
+
+/* ---------- 6. 服务入口 ---------- */
+.luo_entries {
+    background-color: var(--luo_white);
+}
+
+.luo_entries__list {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    padding: 18px 0;
+}
+
+.luo_entry {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: var(--luo_radius);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.luo_entry:hover {
+    background-color: #fafafa;
+}
+
+/* 入口之间的细分隔线 */
+.luo_entry + .luo_entry::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 50%;
+    width: 1px;
+    height: 26px;
+    transform: translateY(-50%);
+    background-color: var(--luo_line);
+}
+
+.luo_entry__icon {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 22px;
+}
+
+.luo_entry__icon--tour {
+    background-color: #fff1e0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9d00' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E");
+}
+
+.luo_entry__icon--free {
+    background-color: #ffe9ec;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff5b7f' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M21 3L3 10.5l7 3 3 7L21 3z'/%3E%3C/svg%3E");
+}
+
+.luo_entry__icon--group {
+    background-color: #e8f3ff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='9' cy='8' r='3'/%3E%3Cpath d='M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6'/%3E%3Cpath d='M16 5.2a3 3 0 010 5.6M18 14.5c2 .8 3 2.6 3 5.5'/%3E%3C/svg%3E");
+}
+
+.luo_entry__icon--hotel {
+    background-color: #f0e9ff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b5cf6' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 19v-9h11a4 4 0 014 4v5M3 19h18'/%3E%3Ccircle cx='7' cy='7' r='2'/%3E%3C/svg%3E");
+}
+
+.luo_entry__icon--visa {
+    background-color: #e6f7ee;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310b981' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='3' width='16' height='18' rx='2'/%3E%3Cpath d='M8 8h8M8 12h8M8 16h4'/%3E%3C/svg%3E");
+}
+
+.luo_entry__icon--ship {
+    background-color: #e6f2ff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230ea5e9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 15l1.8 4.2A2 2 0 006.6 20h10.8a2 2 0 001.8-1.2L21 15z'/%3E%3Cpath d='M12 15V6M8 9h8'/%3E%3C/svg%3E");
+}
+
+.luo_entry__title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--luo_text);
+    line-height: 1.4;
+}
+
+.luo_entry__desc {
+    font-size: 12px;
+    color: var(--luo_text_weak);
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+/* ---------- 7. 热门目的地（上图下文） ---------- */
+.luo_dest {
+    padding: 26px 0 10px;
+}
+
+.luo_dest__title {
+    position: relative;
+    padding-left: 10px;
+    margin-bottom: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--luo_text);
+    line-height: 1.4;
+}
+
+.luo_dest__title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 3px;
+    width: 3px;
+    height: 16px;
+    border-radius: 2px;
+    background-color: var(--luo_orange);
+}
+
+.luo_dest__list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.luo_dest__link {
+    display: block;
+    padding: 10px 10px 14px;
+    background-color: var(--luo_white);
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.luo_dest__link:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
+    transform: translateY(-2px);
+}
+
+/* 图片在上、文字在下的卡片结构 */
+.luo_dest__pic {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--luo_radius);
+}
+
+.luo_dest__name {
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--luo_text);
+    line-height: 1.4;
+}
+
+.luo_dest__desc {
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--luo_text_weak);
+    line-height: 1.5;
+}
+
+/* ---------- 8. 主体两栏（一左一右） ---------- */
+.luo_main {
+    padding: 24px 0 48px;
+}
+
+.luo_main__inner {
+    display: grid;
+    grid-template-columns: 236px 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+/* 左栏 */
+.luo_side {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.luo_panel__title {
+    position: relative;
+    padding-left: 10px;
+    margin-bottom: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--luo_text);
+    line-height: 1.4;
+}
+
+/* 标题前的橙色竖条 */
+.luo_panel__title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 3px;
+    width: 3px;
+    height: 15px;
+    border-radius: 2px;
+    background-color: var(--luo_orange);
+}
+
+/* ---------- 9. 旅游攻略卡（左图右文） ---------- */
+.luo_guide {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.luo_guide__link {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.luo_guide__pic {
+    flex-shrink: 0;
+    width: 88px;
+    height: 60px;
+    border-radius: var(--luo_radius);
+    object-fit: cover;
+    transition: opacity 0.2s;
+}
+
+.luo_guide__link:hover .luo_guide__pic {
+    opacity: 0.85;
+}
+
+.luo_guide__info {
+    min-width: 0;
+}
+
+.luo_guide__name {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--luo_text);
+    /* 两行溢出省略 */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+
+.luo_guide__link:hover .luo_guide__name {
+    color: var(--luo_orange);
+}
+
+.luo_guide__tag {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--luo_text_weak);
+}
+
+/* ---------- 10. 最新资讯列表 ---------- */
+.luo_news {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.luo_news__item {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+}
+
+.luo_news__date {
+    flex-shrink: 0;
+    font-size: 12px;
+    color: var(--luo_text_weak);
+}
+
+.luo_news__link {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    color: var(--luo_text_sub);
+    /* 单行溢出显示省略号 */
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.luo_news__link:hover {
+    color: var(--luo_orange);
+}
+
+/* ---------- 11. 游记列表 ---------- */
+.luo_feed {
+    min-width: 0;
+}
+
+.luo_feed__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--luo_line);
+}
+
+.luo_feed__tabs {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+.luo_feed__tab a,
+.luo_feed__tab button {
+    position: relative;
+    display: block;
+    padding-bottom: 10px;
+    font-size: 16px;
+    color: var(--luo_text_sub);
+    background: transparent;
+    cursor: pointer;
+}
+
+.luo_feed__tab--active a,
+.luo_feed__tab--active button {
+    color: var(--luo_text);
+    font-weight: 600;
+}
+
+/* 选中项底部橙色指示条 */
+.luo_feed__tab--active a::after,
+.luo_feed__tab--active button::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -12px;
+    width: 100%;
+    height: 2px;
+    background-color: var(--luo_orange);
+}
+
+.luo_feed__write {
+    padding: 5px 14px;
+    border-radius: var(--luo_radius);
+    background-color: var(--luo_orange);
+    color: var(--luo_white);
+    font-size: 13px;
+    transition: background-color 0.2s;
+}
+
+.luo_feed__write:hover {
+    background-color: var(--luo_orange_deep);
+}
+
+.luo_feed__list {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    padding-top: 22px;
+}
+
+/* ---------- 12. 游记卡片（左图右文 236×148） ---------- */
+.luo_note__link {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+}
+
+.luo_note__pic {
+    flex-shrink: 0;
+    width: 220px;
+    height: 150px;
+    border-radius: var(--luo_radius);
+    object-fit: cover;
+    transition: opacity 0.2s;
+}
+
+.luo_note__link:hover .luo_note__pic {
+    opacity: 0.9;
+}
+
+.luo_note__body {
+    flex: 1;
+    min-width: 0;
+}
+
+.luo_note__title {
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--luo_text);
+    transition: color 0.2s;
+}
+
+.luo_note__link:hover .luo_note__title {
+    color: var(--luo_orange);
+}
+
+.luo_note__desc {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--luo_text_sub);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+
+.luo_note__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--luo_text_weak);
+}
+
+.luo_note__place {
+    padding: 1px 7px;
+    border-radius: 10px;
+    background-color: #f4f4f4;
+    color: var(--luo_text_sub);
+}
+
+.luo_note__like {
+    color: var(--luo_orange);
+}
+
+/* ---------- 13. 页脚 ---------- */
+.luo_footer {
+    padding: 22px 0;
+    background-color: var(--luo_white);
+    border-top: 1px solid var(--luo_line);
+    text-align: center;
+}
+
+.luo_footer__text {
+    font-size: 12px;
+    line-height: 2;
+    color: var(--luo_text_weak);
+}
+
+/* ============================================================================
+   以下为列表页 / 详情页 / 目的地 / 账号页 / 个人中心，沿用上面的变量与栅格
+   ============================================================================ */
+
+/* ---------- 14. 面包屑 ---------- */
+.luo_crumb {
+    padding: 16px 0 4px;
+    font-size: 12px;
+    color: var(--luo_text_weak);
+}
+
+.luo_crumb a {
+    color: var(--luo_text_sub);
+}
+
+.luo_crumb a:hover {
+    color: var(--luo_orange);
+}
+
+.luo_crumb span {
+    margin: 0 6px;
+    color: #cccccc;
+}
+
+/* ---------- 15. 页面标题 ---------- */
+.luo_page_head {
+    padding: 10px 0 18px;
+}
+
+.luo_page_head h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--luo_text);
+    line-height: 1.4;
+}
+
+.luo_page_head p {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--luo_text_weak);
+}
+
+/* ---------- 16. 列表页：左筛选 + 右列表 ---------- */
+.luo_list_layout {
+    display: grid;
+    grid-template-columns: 236px 1fr;
+    gap: 32px;
+    align-items: start;
+    padding-bottom: 46px;
+}
+
+.luo_filter {
+    background-color: var(--luo_white);
+    border-radius: var(--luo_radius);
+    padding: 18px 18px 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    position: sticky;
+    top: 16px;
+}
+
+.luo_filter_group {
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px dashed var(--luo_line);
+}
+
+.luo_filter_group h4 {
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--luo_text);
+}
+
+.luo_filter_opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.luo_filter_opts button,
+.luo_filter_opts a {
+    padding: 3px 10px;
+    border-radius: 3px;
+    background-color: #f6f6f6;
+    color: var(--luo_text_sub);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 1px solid transparent;
+}
+
+.luo_filter_opts button:hover,
+.luo_filter_opts a:hover {
+    color: var(--luo_orange);
+}
+
+.luo_filter_opts button.luo_is_on,
+.luo_filter_opts a.luo_is_on {
+    background-color: #fff4e2;
+    border-color: var(--luo_orange);
+    color: var(--luo_orange);
+    font-weight: 600;
+}
+
+.luo_list_head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--luo_line);
+}
+
+.luo_list_head h1 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--luo_text);
+}
+
+.luo_list_head span {
+    font-size: 12px;
+    color: var(--luo_text_weak);
+}
+
+.luo_rows {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 22px 0 8px;
+}
+
+/* ---------- 17. 分页 ---------- */
+.luo_pager {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 28px 0 6px;
+}
+
+.luo_pager button {
+    min-width: 32px;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 3px;
+    background-color: var(--luo_white);
+    border: 1px solid var(--luo_line);
+    font-size: 13px;
+    color: var(--luo_text_sub);
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.luo_pager button:hover:not(:disabled) {
+    border-color: var(--luo_orange);
+    color: var(--luo_orange);
+}
+
+.luo_pager button.luo_is_on {
+    background-color: var(--luo_orange);
+    border-color: var(--luo_orange);
+    color: var(--luo_white);
+}
+
+.luo_pager button:disabled {
+    color: #cccccc;
+    cursor: not-allowed;
+}
+
+/* ---------- 18. 详情页 ---------- */
+.luo_cover_head {
+    position: relative;
+    height: 420px;
+    overflow: hidden;
+    background-color: #2b2b2b;
+}
+
+.luo_cover_head img {
+    height: 100%;
+    object-fit: cover;
+}
+
+.luo_cover_head::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.1) 45%, rgba(0, 0, 0, 0.62) 100%);
+}
+
+.luo_cover_txt {
+    position: absolute;
+    left: 50%;
+    bottom: 34px;
+    transform: translateX(-50%);
+    z-index: 2;
+    color: var(--luo_white);
+}
+
+.luo_cover_txt h1 {
+    max-width: 760px;
+    font-size: 26px;
+    line-height: 1.5;
+    font-weight: 600;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.luo_cover_txt .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.luo_cover_txt .meta span::before {
+    content: "·";
+    margin-right: 14px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.luo_cover_txt .meta span:first-child::before {
+    content: "";
+    margin: 0;
+}
+
+.luo_detail_layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 30px;
+    align-items: start;
+    padding: 26px 0 46px;
+}
+
+.luo_article {
+    min-width: 0;
+    padding: 30px 34px 34px;
+    background-color: var(--luo_white);
+    border-radius: var(--luo_radius);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.luo_article h2 {
+    position: relative;
+    margin: 26px 0 12px;
+    padding-left: 11px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--luo_text);
+    line-height: 1.5;
+}
+
+.luo_article h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 3px;
+    height: 16px;
+    border-radius: 2px;
+    background-color: var(--luo_orange);
+}
+
+.luo_article h2:first-child {
+    margin-top: 0;
+}
+
+.luo_article p {
+    margin-bottom: 14px;
+    font-size: 14.5px;
+    line-height: 2;
+    color: #444444;
+    text-align: justify;
+}
+
+.luo_article p:last-child {
+    margin-bottom: 0;
+}
+
+.luo_article .luo_lead {
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    border-left: 3px solid var(--luo_orange);
+    background-color: #fffaf2;
+    font-size: 13.5px;
+    line-height: 1.9;
+    color: var(--luo_text_sub);
+}
+
+/* 侧栏卡片 */
+.luo_side {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.luo_side_card {
+    padding: 18px;
+    background-color: var(--luo_white);
+    border-radius: var(--luo_radius);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.luo_side_card h3 {
+    position: relative;
+    padding-left: 10px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--luo_text);
+}
+
+.luo_side_card h3::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 3px;
+    width: 3px;
+    height: 14px;
+    border-radius: 2px;
+    background-color: var(--luo_orange);
+}
+
+.luo_author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.luo_avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #fff1e0;
+    color: var(--luo_orange);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.luo_author b {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--luo_text);
+}
+
+.luo_author > div span {
+    display: block;
+    margin-top: 2px;
+    font-size: 11.5px;
+    color: var(--luo_text_weak);
+}
+
+.luo_like_row {
+    margin-top: 14px;
+}
+
+.luo_like_btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    height: 34px;
+    justify-content: center;
+    border-radius: var(--luo_radius);
+    background-color: #fff4e2;
+    border: 1px solid #ffd79a;
+    color: var(--luo_orange_deep);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.luo_like_btn:hover {
+    background-color: var(--luo_orange);
+    border-color: var(--luo_orange);
+    color: var(--luo_white);
+}
+
+.luo_like_btn.luo_is_on {
+    background-color: var(--luo_orange);
+    border-color: var(--luo_orange);
+    color: var(--luo_white);
+}
+
+.luo_like_btn .iconfont {
+    font-size: 13px;
+}
+
+/* 相关游记小条目 */
+.luo_rel {
+    display: flex;
+    gap: 9px;
+    padding: 9px 0;
+    border-bottom: 1px dashed var(--luo_line);
+    align-items: flex-start;
+}
+
+.luo_rel:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.luo_rel img {
+    width: 66px;
+    height: 44px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+.luo_rel span {
+    min-width: 0;
+}
+
+.luo_rel b {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: 12.5px;
+    font-weight: normal;
+    line-height: 1.5;
+    color: var(--luo_text);
+}
+
+.luo_rel:hover b {
+    color: var(--luo_orange);
+}
+
+.luo_rel span span {
+    display: block;
+    margin-top: 3px;
+    font-size: 11px;
+    color: var(--luo_text_weak);
+}
+
+/* 评论 */
+.luo_cm {
+    padding: 13px 0;
+    border-bottom: 1px dashed var(--luo_line);
+}
+
+.luo_cm:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.luo_cm_head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+}
+
+.luo_cm_head b {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--luo_text_sub);
+}
+
+.luo_stars {
+    font-size: 11px;
+    color: var(--luo_orange);
+    letter-spacing: 1px;
+}
+
+.luo_cm p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--luo_text_sub);
+}
+
+/* AI 摘要块 */
+.luo_ai_box {
+    margin-bottom: 22px;
+    padding: 14px 16px;
+    border-radius: var(--luo_radius);
+    background: linear-gradient(135deg, #fff8ed, #fffdf9);
+    border: 1px solid #ffe0b2;
+}
+
+.luo_ai_box h4 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--luo_orange_deep);
+}
+
+.luo_ai_box p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--luo_text_sub);
+    text-align: left;
+}
+
+.luo_ai_box .luo_ai_tip {
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--luo_text_weak);
+}
+
+/* ---------- 19. 目的地列表 / 详情 ---------- */
+.luo_dest_filter {
+    margin-bottom: 18px;
+}
+
+.luo_dest_list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    padding-bottom: 46px;
+}
+
+.luo_dcard {
+    display: block;
+    background-color: var(--luo_white);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.luo_dcard:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
+    transform: translateY(-2px);
+}
+
+.luo_dcard__img {
+    height: 150px;
+    overflow: hidden;
+}
+
+.luo_dcard__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.luo_dcard:hover .luo_dcard__img img {
+    transform: scale(1.04);
+}
+
+.luo_dcard__body {
+    padding: 12px 14px 14px;
+}
+
+.luo_dcard__body h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--luo_text);
+}
+
+.luo_dcard__body p {
+    margin-top: 4px;
+    height: 38px;
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--luo_text_weak);
+}
+
+.luo_dcard__meta {
+    display: flex;
+    gap: 8px;
+    margin-top: 9px;
+    font-size: 11px;
+    color: var(--luo_text_weak);
+}
+
+.luo_dcard__meta span {
+    padding: 1px 6px;
+    border-radius: 3px;
+    background-color: #f5f5f5;
+}
+
+.luo_dest_hero {
+    position: relative;
+    height: 380px;
+    overflow: hidden;
+}
+
+.luo_dest_hero img {
+    height: 100%;
+    object-fit: cover;
+}
+
+.luo_dest_hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.65));
+}
+
+.luo_dest_hero_txt {
+    position: absolute;
+    left: 50%;
+    bottom: 36px;
+    transform: translateX(-50%);
+    z-index: 2;
+    color: var(--luo_white);
+}
+
+.luo_dest_hero_txt h1 {
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.luo_dest_hero_txt p {
+    margin-top: 6px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.luo_dest_facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.luo_dest_facts span {
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    background-color: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+}
+
+.luo_dest_body {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 30px;
+    align-items: start;
+    padding: 26px 0 46px;
+}
+
+/* ---------- 20. 登录 / 注册 ---------- */
+.luo_auth_wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 62px);
+    padding: 50px 20px 70px;
+    background:
+        radial-gradient(60% 50% at 20% 10%, #fff5e6 0%, rgba(255, 245, 230, 0) 70%),
+        radial-gradient(50% 50% at 90% 80%, #eef5ff 0%, rgba(238, 245, 255, 0) 70%),
+        var(--luo_bg);
+}
+
+.luo_auth_card {
+    width: 420px;
+    max-width: 100%;
+    padding: 34px 34px 28px;
+    background-color: var(--luo_white);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04), 0 24px 48px -28px rgba(0, 0, 0, 0.28);
+}
+
+.luo_auth_card h1 {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--luo_text);
+}
+
+.luo_auth_card > p {
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: var(--luo_text_weak);
+}
+
+.luo_field {
+    margin-top: 18px;
+}
+
+.luo_field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    color: var(--luo_text_sub);
+}
+
+.luo_field input {
+    width: 100%;
+    height: 42px;
+    padding: 0 13px;
+    border: 1px solid #e2e2e2;
+    border-radius: var(--luo_radius);
+    background-color: #fafafa;
+    font-size: 13.5px;
+    color: var(--luo_text);
+    transition: all 0.15s;
+}
+
+.luo_field input:focus {
+    background-color: var(--luo_white);
+    border-color: var(--luo_orange);
+    box-shadow: 0 0 0 3px rgba(255, 157, 0, 0.12);
+}
+
+.luo_field .luo_err {
+    display: block;
+    min-height: 15px;
+    margin-top: 4px;
+    font-size: 11.5px;
+    color: #e0413a;
+}
+
+.luo_auth_card .luo_btn.luo_is_primary {
+    width: 100%;
+    height: 42px;
+    margin-top: 6px;
+    font-size: 15px;
+    border-radius: var(--luo_radius);
+}
+
+.luo_auth_alt {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--luo_text_weak);
+}
+
+.luo_auth_alt a {
+    color: var(--luo_orange_deep);
+}
+
+.luo_tip {
+    margin-top: 16px;
+    padding: 10px 12px;
+    border-radius: var(--luo_radius);
+    background-color: #fff8ec;
+    border: 1px dashed #ffd79a;
+    font-size: 11.5px;
+    line-height: 1.8;
+    color: #9a6a20;
+}
+
+/* ---------- 21. 个人中心 ---------- */
+.luo_profile_head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 26px 0 4px;
+}
+
+.luo_profile_head .luo_avatar {
+    width: 60px;
+    height: 60px;
+    font-size: 22px;
+}
+
+.luo_profile_ops {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.luo_profile_admin {
+    font-size: 13px;
+    color: var(--luo_orange);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s;
+}
+
+.luo_profile_admin:hover {
+    border-bottom-color: var(--luo_orange);
+}
+
+.luo_profile_head h1 {
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--luo_text);
+}
+
+.luo_profile_head p {
+    margin-top: 3px;
+    font-size: 12.5px;
+    color: var(--luo_text_weak);
+}
+
+.luo_tabs {
+    display: flex;
+    gap: 2px;
+    margin: 20px 0 18px;
+    border-bottom: 1px solid var(--luo_line);
+}
+
+.luo_tabs button {
+    padding: 9px 18px;
+    margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    font-size: 14px;
+    color: var(--luo_text_sub);
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.luo_tabs button:hover {
+    color: var(--luo_orange);
+}
+
+.luo_tabs button.luo_is_on {
+    color: var(--luo_text);
+    font-weight: 600;
+    border-bottom-color: var(--luo_orange);
+}
+
+.luo_panel_body {
+    padding-bottom: 56px;
+}
+
+.luo_stat_row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.luo_stat {
+    padding: 16px 18px;
+    background-color: var(--luo_white);
+    border-radius: var(--luo_radius);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.luo_stat b {
+    display: block;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--luo_orange_deep);
+    line-height: 1.3;
+}
+
+.luo_stat span {
+    font-size: 12px;
+    color: var(--luo_text_weak);
+}
+
+/* ---------- 22. 关于页 ---------- */
+.luo_about {
+    max-width: 860px;
+    margin: 10px 0 56px;
+    padding: 32px 36px;
+    background-color: var(--luo_white);
+    border-radius: var(--luo_radius);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.luo_about h2 {
+    position: relative;
+    padding-left: 11px;
+    margin: 26px 0 10px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--luo_text);
+}
+
+.luo_about h2:first-child {
+    margin-top: 0;
+}
+
+.luo_about h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 3px;
+    height: 15px;
+    border-radius: 2px;
+    background-color: var(--luo_orange);
+}
+
+.luo_about p {
+    margin-bottom: 10px;
+    font-size: 13.5px;
+    line-height: 1.95;
+    color: var(--luo_text_sub);
+    text-align: justify;
+}
+
+.luo_about table {
+    width: 100%;
+    margin: 12px 0 6px;
+    border-collapse: collapse;
+    font-size: 12.5px;
+}
+
+.luo_about th,
+.luo_about td {
+    padding: 9px 12px;
+    border: 1px solid var(--luo_line);
+    text-align: left;
+    color: var(--luo_text_sub);
+}
+
+.luo_about th {
+    background-color: #fafafa;
+    font-weight: 600;
+    color: var(--luo_text);
+}
+
+/* ---------- 23. 响应式：宽屏收敛 ---------- */
+@media (max-width: 1024px) {
+    .luo_main__inner {
+        grid-template-columns: 200px 1fr;
+        gap: 24px;
+    }
+
+    .luo_note__pic {
+        width: 200px;
+        height: 126px;
+    }
+
+    .luo_hero__thumbs {
+        margin-right: -480px;
+    }
+
+    .luo_entries__list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .luo_list_layout {
+        grid-template-columns: 200px 1fr;
+        gap: 24px;
+    }
+
+    .luo_detail_layout,
+    .luo_dest_body {
+        grid-template-columns: 1fr 260px;
+        gap: 24px;
+    }
+
+    .luo_dest_list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* 平板及以下：两栏合并为单栏 */
+@media (max-width: 768px) {
+    .luo_header__inner {
+        height: auto;
+        flex-wrap: wrap;
+        padding-top: 10px;
+    }
+
+    .luo_nav {
+        order: 3;
+        flex: 0 0 100%;
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+    }
+
+    .luo_nav__list {
+        gap: 0;
+    }
+
+    .luo_header__tools {
+        margin-left: auto;
+    }
+
+    .luo_nav__item a {
+        height: 42px;
+        padding: 0 11px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .luo_hero {
+        height: 260px;
+    }
+
+    .luo_hero__thumbs {
+        display: none;
+    }
+
+    .luo_hero__title {
+        font-size: 14px;
+    }
+
+    .luo_search {
+        width: calc(100% - 32px);
+        bottom: 24px;
+    }
+
+    .luo_search__tabs {
+        gap: 12px;
+    }
+
+    .luo_main__inner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .luo_dest__list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .luo_note__link {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .luo_note__pic {
+        width: 100%;
+        height: 200px;
+    }
+
+    .luo_list_layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .luo_filter {
+        position: static;
+    }
+
+    .luo_detail_layout,
+    .luo_dest_body {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .luo_cover_head {
+        height: 300px;
+    }
+
+    .luo_cover_txt h1 {
+        font-size: 19px;
+    }
+
+    .luo_article {
+        padding: 22px 20px 24px;
+    }
+
+    .luo_dest_list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .luo_dest_hero {
+        height: 280px;
+    }
+
+    .luo_dest_hero_txt h1 {
+        font-size: 24px;
+    }
+
+    .luo_stat_row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .luo_about {
+        padding: 22px 20px;
+    }
+}
+
+/* 手机：卡片单列，服务入口两列 */
+@media (max-width: 480px) {
+    .luo_header__tools {
+        gap: 8px;
+    }
+
+    /* 手机端收起三个圆形工具图标，只保留登录注册 */
+    .luo_tool,
+    .luo_header__line {
+        display: none;
+    }
+
+    .luo_entries__list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .luo_note__pic {
+        height: 170px;
+    }
+
+    .luo_dest_list {
+        grid-template-columns: 1fr;
+    }
+
+    .luo_auth_card {
+        padding: 26px 22px 22px;
+    }
+}
+
+/* 减少动态效果偏好：关闭过渡 */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* ============================================================================
+   后台管理（admin/）：左侧导航 + 顶栏 + 内容区，沿用前台那套橙色与卡片规则
+   ============================================================================ */
+
+.luo_adm_layout {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f0f2f5;
+}
+
+/* 左侧导航 */
+.luo_adm_aside {
+    width: 210px;
+    flex-shrink: 0;
+    background-color: #1f2430;
+    color: #c9d0dc;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.luo_adm_brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 60px;
+    padding: 0 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.luo_adm_brand .luo_logo__mark {
+    width: 26px;
+    height: 26px;
+    font-size: 15px;
+}
+
+.luo_adm_brand b {
+    font-size: 15px;
+    color: #fff;
+    letter-spacing: 0.5px;
+}
+
+.luo_adm_brand span {
+    font-size: 10px;
+    color: #77808f;
+    letter-spacing: 1px;
+}
+
+.luo_adm_menu {
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+}
+
+.luo_adm_menu a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    color: #c9d0dc;
+    transition: all 0.15s;
+}
+
+.luo_adm_menu a:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #fff;
+}
+
+.luo_adm_menu a.luo_is_on {
+    background-color: var(--luo_orange);
+    color: #fff;
+}
+
+.luo_adm_menu a .iconfont {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.luo_adm_menu__group {
+    margin: 14px 12px 6px;
+    font-size: 11px;
+    color: #6b7484;
+    letter-spacing: 1px;
+}
+
+.luo_adm_aside__foot {
+    padding: 14px 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    font-size: 11px;
+    color: #6b7484;
+    line-height: 1.8;
+}
+
+/* 右侧主区 */
+.luo_adm_main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.luo_adm_top {
+    height: 60px;
+    flex-shrink: 0;
+    padding: 0 24px;
+    background-color: #fff;
+    border-bottom: 1px solid #e8eaef;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.luo_adm_top h1 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1f2430;
+}
+
+.luo_adm_top__crumb {
+    font-size: 12px;
+    color: #9aa3b2;
+}
+
+.luo_adm_top__right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12.5px;
+    color: #666;
+}
+
+.luo_adm_top__right a {
+    color: #666;
+}
+
+.luo_adm_top__right a:hover {
+    color: var(--luo_orange);
+}
+
+.luo_adm_body {
+    flex: 1;
+    padding: 20px 24px 34px;
+}
+
+/* 统计卡 */
+.luo_adm_cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.luo_adm_card {
+    padding: 16px 18px;
+    background-color: #fff;
+    border-radius: 6px;
+    border: 1px solid #eceff4;
+}
+
+.luo_adm_card span {
+    font-size: 12px;
+    color: #8b95a5;
+}
+
+.luo_adm_card b {
+    display: block;
+    margin-top: 6px;
+    font-size: 25px;
+    font-weight: 600;
+    color: #1f2430;
+    line-height: 1.2;
+}
+
+.luo_adm_card i {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    font-style: normal;
+    color: #b3bac6;
+}
+
+/* 图表卡 */
+.luo_adm_charts {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.luo_adm_panel {
+    background-color: #fff;
+    border: 1px solid #eceff4;
+    border-radius: 6px;
+    padding: 16px 18px 12px;
+}
+
+.luo_adm_panel h3 {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1f2430;
+    margin-bottom: 12px;
+}
+
+.luo_adm_panel canvas {
+    display: block;
+    width: 100%;
+}
+
+/* 表格工具条 */
+.luo_adm_toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.luo_adm_toolbar input[type="text"] {
+    width: 220px;
+    height: 34px;
+    padding: 0 12px;
+    border: 1px solid #dfe3ea;
+    border-radius: 4px;
+    font-size: 13px;
+    background-color: #fff;
+}
+
+.luo_adm_toolbar input:focus {
+    border-color: var(--luo_orange);
+}
+
+.luo_adm_toolbar .luo_btn {
+    height: 34px;
+}
+
+/* 表格 */
+.luo_adm_table_wrap {
+    background-color: #fff;
+    border: 1px solid #eceff4;
+    border-radius: 6px;
+    overflow-x: auto;
+}
+
+.luo_adm_table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 700px;
+}
+
+.luo_adm_table th {
+    padding: 11px 14px;
+    background-color: #fafbfc;
+    border-bottom: 1px solid #eceff4;
+    text-align: left;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #5b6472;
+    white-space: nowrap;
+}
+
+.luo_adm_table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #f2f4f7;
+    color: #333;
+    vertical-align: middle;
+}
+
+.luo_adm_table tr:last-child td {
+    border-bottom: 0;
+}
+
+.luo_adm_table tbody tr:hover {
+    background-color: #fffdf8;
+}
+
+.luo_adm_table .num {
+    color: #8b95a5;
+    font-variant-numeric: tabular-nums;
+}
+
+.luo_adm_thumb {
+    width: 46px;
+    height: 32px;
+    object-fit: cover;
+    border-radius: 3px;
+    display: block;
+}
+
+.luo_adm_ops {
+    display: flex;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.luo_adm_ops button {
+    padding: 3px 10px;
+    border-radius: 3px;
+    border: 1px solid #e2e6ee;
+    background-color: #fff;
+    font-size: 12px;
+    color: #5b6472;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.luo_adm_ops button:hover {
+    border-color: var(--luo_orange);
+    color: var(--luo_orange);
+}
+
+.luo_adm_ops button.danger:hover {
+    border-color: #e0413a;
+    color: #e0413a;
+}
+
+.luo_adm_badge {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 11.5px;
+    background-color: #eef6ff;
+    color: #2f6fd0;
+}
+
+.luo_adm_badge.admin {
+    background-color: #fff4e2;
+    color: #b8730a;
+}
+
+/* 后台分页 */
+.luo_adm_pager {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: 14px 2px 0;
+}
+
+.luo_adm_pager span {
+    margin-right: auto;
+    font-size: 12px;
+    color: #8b95a5;
+}
+
+.luo_adm_pager button {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 9px;
+    border: 1px solid #e2e6ee;
+    border-radius: 4px;
+    background-color: #fff;
+    font-size: 12.5px;
+    color: #5b6472;
+    cursor: pointer;
+}
+
+.luo_adm_pager button.luo_is_on {
+    background-color: var(--luo_orange);
+    border-color: var(--luo_orange);
+    color: #fff;
+}
+
+.luo_adm_pager button:disabled {
+    color: #c7ccd6;
+    cursor: not-allowed;
+}
+
+/* 弹窗 */
+.luo_adm_modal {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(16, 20, 28, 0.45);
+    padding: 20px;
+}
+
+.luo_adm_modal.luo_is_on {
+    display: flex;
+}
+
+.luo_adm_dialog {
+    width: 560px;
+    max-width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.45);
+}
+
+.luo_adm_dialog__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 22px;
+    border-bottom: 1px solid #eceff4;
+}
+
+.luo_adm_dialog__head h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1f2430;
+}
+
+.luo_adm_dialog__head button {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: #f4f6fa;
+    color: #666;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.luo_adm_dialog__body {
+    padding: 18px 22px 6px;
+}
+
+.luo_adm_dialog__foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 14px 22px 18px;
+}
+
+.luo_adm_field {
+    margin-bottom: 14px;
+}
+
+.luo_adm_field label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12.5px;
+    color: #5b6472;
+}
+
+.luo_adm_field input,
+.luo_adm_field select,
+.luo_adm_field textarea {
+    width: 100%;
+    height: 36px;
+    padding: 0 11px;
+    border: 1px solid #dfe3ea;
+    border-radius: 4px;
+    font-size: 13px;
+    background-color: #fff;
+}
+
+.luo_adm_field textarea {
+    height: 96px;
+    padding: 9px 11px;
+    line-height: 1.7;
+    resize: vertical;
+}
+
+.luo_adm_field input:focus,
+.luo_adm_field select:focus,
+.luo_adm_field textarea:focus {
+    border-color: var(--luo_orange);
+    box-shadow: 0 0 0 3px rgba(255, 157, 0, 0.12);
+}
+
+.luo_adm_field__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* 提示条 */
+.luo_adm_toast {
+    position: fixed;
+    left: 50%;
+    top: 24px;
+    transform: translateX(-50%) translateY(-16px);
+    z-index: 80;
+    padding: 9px 18px;
+    border-radius: 4px;
+    background-color: #1f2430;
+    color: #fff;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s;
+}
+
+.luo_adm_toast.luo_is_on {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.luo_adm_toast.err {
+    background-color: #c0392b;
+}
+
+/* 登录拦截提示 */
+.luo_adm_deny {
+    max-width: 460px;
+    margin: 90px auto;
+    padding: 30px 32px;
+    background-color: #fff;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 20px 44px -26px rgba(0, 0, 0, 0.35);
+}
+
+.luo_adm_deny h2 {
+    font-size: 18px;
+    color: #1f2430;
+    margin-bottom: 8px;
+}
+
+.luo_adm_deny p {
+    font-size: 13px;
+    color: #8b95a5;
+    line-height: 1.9;
+    margin-bottom: 16px;
+}
+
+@media (max-width: 1000px) {
+    .luo_adm_cards { grid-template-columns: repeat(2, 1fr); }
+    .luo_adm_charts { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+    .luo_adm_aside { display: none; }
+    .luo_adm_body { padding: 14px; }
+}
+
+/* ============================================================================
+   顶部动效：导航下拉、首屏轮播、缩略图进度
+   ============================================================================ */
+
+/* 带下拉的导航项 */
+.luo_nav__item--menu {
+    position: relative;
+}
+
+.luo_nav__item--menu > a .luo_caret {
+    transition: transform 0.25s;
+}
+
+.luo_nav__item--menu:hover > a {
+    color: var(--luo_orange);
+}
+
+.luo_nav__item--menu:hover > a .luo_caret {
+    transform: rotate(180deg);
+    opacity: 1;
+}
+
+/* 下拉面板：从导航下方淡入下滑 */
+.luo_drop {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    display: flex;
+    gap: 30px;
+    min-width: 320px;
+    padding: 16px 22px 18px;
+    background-color: #fff;
+    border-top: 2px solid var(--luo_orange);
+    box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.22);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+    z-index: 30;
+}
+
+.luo_drop--narrow {
+    min-width: 170px;
+}
+
+.luo_nav__item--menu:hover .luo_drop,
+.luo_nav__item--menu:focus-within .luo_drop {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.luo_drop__col h5 {
+    margin-bottom: 7px;
+    font-size: 11.5px;
+    font-weight: normal;
+    color: #a8b0bd;
+    letter-spacing: 0.5px;
+}
+
+.luo_drop__col a {
+    display: block;
+    padding: 4px 0;
+    font-size: 13px;
+    color: #555;
+    white-space: nowrap;
+    transition: color 0.15s, padding-left 0.15s;
+}
+
+.luo_drop__col a:hover {
+    color: var(--luo_orange);
+    padding-left: 3px;
+}
+
+/* 首屏图片缓慢推近，避免画面“死” */
+.luo_hero__bg {
+    transform-origin: 50% 45%;
+    animation: luoKen 22s ease-in-out infinite alternate;
+}
+
+@keyframes luoKen {
+    from { transform: scale(1); }
+    to   { transform: scale(1.055); }
+}
+
+/* 标题与日期切换时淡入 */
+.luo_hero__caption,
+.luo_hero__date,
+.luo_hero__title {
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.luo_hero__caption.luo_is_swap {
+    opacity: 0;
+    transform: translateY(-8px);
+}
+
+/* 缩略图底部的播放进度条 */
+.luo_hero__thumb {
+    position: relative;
+}
+
+.luo_hero__thumb::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--luo_orange);
+}
+
+.luo_hero__thumb--active::after {
+    animation: luoThumbBar 5.5s linear forwards;
+}
+
+@keyframes luoThumbBar {
+    from { width: 0; }
+    to   { width: 100%; }
+}
+
+/* 鼠标停在首屏时暂停推近，方便看细节 */
+.luo_hero:hover .luo_hero__bg {
+    animation-play-state: paused;
+}
+
+/* ============================================================================
+   首页 v3：按马蜂窝真站实测尺寸重建（视口 1440 下量取）
+   头部 58 / 容器 1120 / 内容 1000 / 首屏 472 / 游记图 220×150
+   ============================================================================ */
+
+.luo_ix_container {
+    width: 1000px;
+    margin: 0 auto;
+}
+
+/* ---------- 头部 ---------- */
+.luo_ix_hd {
+    height: 58px;
+    background-color: #fff;
+    position: relative;
+    z-index: 90;
+}
+
+.luo_ix_hd_wrap {
+    width: 1120px;
+    height: 58px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+}
+
+.luo_ix_logo {
+    display: block;
+    width: 136px;
+    height: 39px;
+    flex: none;
+    background: url("../images/mfw/header15.png") no-repeat 0 0;
+    background-size: 200px 200px;
+    text-indent: -999px;
+    overflow: hidden;
+}
+
+.luo_ix_nav {
+    display: flex;
+    align-items: center;
+    height: 58px;
+    padding-left: 25px;
+}
+
+.luo_ix_nav > li {
+    position: relative;
+    height: 58px;
+}
+
+.luo_ix_nav > li > a {
+    display: flex;
+    align-items: center;
+    height: 58px;
+    padding: 0 16px;
+    font-size: 16px;
+    color: #333;
+    white-space: nowrap;
+}
+
+.luo_ix_nav > li > a:hover {
+    color: #ff9d00;
+    box-shadow: inset 0 -3px 0 #ff9d00;
+}
+
+.luo_ix_nav > li.luo_is_on > a,
+.luo_ix_nav > li.luo_is_on > a:hover {
+    background-color: #ff9d00;
+    color: #fff;
+    box-shadow: none;
+}
+
+.luo_ix_caret {
+    display: inline-block;
+    width: 0;
+    height: 0;
+    margin-left: 4px;
+    border-left: 3px solid transparent;
+    border-right: 3px solid transparent;
+    border-top: 4px solid currentColor;
+    opacity: 0.7;
+    transition: transform 0.2s;
+}
+
+.luo_ix_nav > li:hover .luo_ix_caret {
+    transform: rotate(180deg);
+}
+
+/* 下拉 */
+.luo_ix_drop {
+    position: absolute;
+    top: 58px;
+    left: 0;
+    min-width: 168px;
+    padding: 10px 0;
+    background-color: #fff;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 3px 3px rgba(0, 0, 0, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: all 0.2s;
+    z-index: 40;
+}
+
+.luo_ix_nav > li:hover .luo_ix_drop {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.luo_ix_drop a {
+    display: block;
+    padding: 0 18px;
+    line-height: 32px;
+    font-size: 14px;
+    color: #666;
+}
+
+.luo_ix_drop a:hover {
+    color: #ff9d00;
+    background-color: #fafafa;
+}
+
+/* 右侧 */
+.luo_ix_right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #333;
+}
+
+.luo_ix_ic {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid #ffce85;
+    color: #ff9d00;
+    font-size: 13px;
+    transition: background-color 0.2s;
+}
+
+.luo_ix_ic:hover {
+    background-color: #fff4e2;
+}
+
+.luo_ix_split {
+    color: #c9c9c9;
+    margin: 0 2px;
+}
+
+.luo_ix_right a.txt:hover {
+    color: #ff8a00;
+}
+
+/* ---------- 首屏 ---------- */
+.luo_ix_focus {
+    position: relative;
+    height: 472px;
+    overflow: hidden;
+    background-color: #222;
+}
+
+.luo_ix_slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.7s ease;
+    pointer-events: none;
+}
+
+.luo_ix_slide.luo_is_on {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.luo_ix_slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.luo_ix_title {
+    position: absolute;
+    z-index: 3;
+    top: 15px;
+    left: 50%;
+    margin-left: -500px;
+    width: 1000px;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.luo_ix_date {
+    font-size: 24px;
+    line-height: 34px;
+}
+
+.luo_ix_date .luo_day {
+    font-size: 38px;
+}
+
+.luo_ix_title h3 {
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 26px;
+    margin: 0;
+    width: 1000px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.luo_ix_info {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    margin-left: -270px;
+    bottom: 20px;
+    width: 630px;
+    font-size: 14px;
+    color: #fff;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.45);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.luo_ix_info a {
+    color: #ff9900;
+}
+
+.luo_ix_thumbs {
+    position: absolute;
+    right: 40px;
+    top: 46px;
+    width: 110px;
+    z-index: 2;
+}
+
+.luo_ix_thumbs li {
+    position: relative;
+    width: 110px;
+    height: 62px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.luo_ix_thumbs li img {
+    width: 110px;
+    height: 62px;
+    object-fit: cover;
+    display: block;
+}
+
+.luo_ix_thumbs li.luo_is_on::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid #ff9d00;
+}
+
+.luo_ix_more {
+    position: absolute;
+    right: 40px;
+    top: 396px;
+    width: 110px;
+    height: 35px;
+    z-index: 2;
+    background: url("../images/mfw/sprites9.png") no-repeat -60px -50px;
+    background-size: 200px 200px;
+    text-indent: -999px;
+    overflow: hidden;
+}
+
+/* 搜索条 */
+.luo_ix_srch {
+    position: absolute;
+    left: 50%;
+    margin-left: -269px;
+    bottom: 54px;
+    width: 538px;
+    padding: 10px;
+    box-sizing: border-box;
+    background-color: rgba(0, 0, 0, 0.6);
+    border-radius: 4px;
+    z-index: 3;
+}
+
+.luo_ix_tabs {
+    display: flex;
+    align-items: center;
+    margin-bottom: 7px;
+    line-height: 26px;
+    font-size: 14px;
+    color: #fff;
+}
+
+.luo_ix_tabs span {
+    display: flex;
+    align-items: center;
+    margin-right: 30px;
+    cursor: pointer;
+}
+
+.luo_ix_tabs i {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-right: 5px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-sizing: border-box;
+}
+
+.luo_ix_tabs span.luo_is_on i {
+    border-color: #ff9d00;
+    background-color: #ff9d00;
+    box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.55);
+}
+
+.luo_ix_bar {
+    display: flex;
+    gap: 4px;
+}
+
+.luo_ix_bar input {
+    flex: 1;
+    min-width: 0;
+    height: 36px;
+    padding: 0 21px;
+    border: 0;
+    border-radius: 4px;
+    background-color: #fff;
+    font-size: 14px;
+    color: #666;
+}
+
+.luo_ix_bar input::placeholder {
+    color: #999;
+}
+
+.luo_ix_bar button {
+    width: 40px;
+    height: 36px;
+    flex: none;
+    border-radius: 4px;
+    background-color: #ff9d00;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.luo_ix_bar button:hover {
+    background-color: #ff8a00;
+}
+
+/* ---------- 服务入口 ---------- */
+.luo_ix_entries {
+    display: flex;
+    padding-top: 20px;
+}
+
+.luo_ix_entry {
+    position: relative;
+    display: block;
+    width: 136px;
+    height: 57px;
+    margin-right: 8px;
+    padding: 8px 0 0 7px;
+    box-sizing: border-box;
+    border-radius: 3px;
+    background-color: #fff;
+    background-image: url("../images/mfw/entrys.png");
+    background-repeat: no-repeat;
+    background-size: 104px auto;
+    background-position: 59px 0;
+    transition: box-shadow 0.2s;
+}
+
+.luo_ix_entry:last-child {
+    margin-right: 0;
+}
+
+.luo_ix_entry:hover {
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.08);
+}
+
+.luo_ix_entry_t {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+    color: #333;
+}
+
+.luo_ix_entry_s {
+    font-size: 11px;
+    line-height: 16px;
+    padding-top: 1px;
+    color: #9d9d9d;
+}
+
+/* 每个入口的图标纵向偏移，取自原站精灵图 */
+.luo_ix_entry.luo_e_local { background-position-y: -129px; }
+.luo_ix_entry.luo_e_sales { background-position-y: -651px; }
+.luo_ix_entry.luo_e_group { background-position-y: -24px; }
+.luo_ix_entry.luo_e_hotel { background-position-y: -546px; }
+.luo_ix_entry.luo_e_visa  { background-position-y: -335px; }
+.luo_ix_entry.luo_e_ship  { background-position-y: -233px; }
+
+
+
+/* ---------- 广告位 ---------- */
+.luo_ix_promo {
+    margin-top: 19px;
+}
+
+.luo_ix_promo img {
+    width: 1000px;
+    height: 109px;
+    display: block;
+}
+
+/* ---------- 主体 ---------- */
+.luo_ix_body {
+    display: flex;
+    align-items: flex-start;
+    margin-top: 19px;
+    padding-bottom: 40px;
+}
+
+.luo_ix_aside {
+    width: 260px;
+    flex: none;
+    margin-right: 40px;
+}
+
+.luo_ix_safety {
+    display: block;
+    margin-top: 5px;
+    height: 31px;
+}
+
+.luo_ix_safety img {
+    width: 218px;
+    height: 31px;
+}
+
+.luo_ix_abox {
+    margin-top: 30px;
+}
+
+.luo_ix_ahd {
+    font-size: 18px;
+    font-weight: 400;
+    color: #333;
+    line-height: 26px;
+    margin-bottom: 10px;
+}
+
+.luo_ix_gitem {
+    display: block;
+}
+
+.luo_ix_gitem img {
+    width: 260px;
+    height: 139px;
+    object-fit: cover;
+    display: block;
+}
+
+.luo_ix_gitem h3 {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 22px;
+    color: #333;
+    height: 44px;
+    overflow: hidden;
+}
+
+.luo_ix_gitem:hover h3 {
+    color: #ff9d00;
+}
+
+.luo_ix_news li {
+    display: flex;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 26px;
+    color: #999;
+}
+
+.luo_ix_news li a {
+    flex: 1;
+    min-width: 0;
+    color: #666;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.luo_ix_news li a:hover {
+    color: #ff9d00;
+}
+
+/* 右栏 */
+.luo_ix_main {
+    width: 700px;
+    min-width: 0;
+}
+
+.luo_ix_fnav {
+    display: flex;
+    align-items: center;
+    height: 45px;
+    border-bottom: 1px solid #e4e4e4;
+    margin-bottom: 20px;
+}
+
+.luo_ix_ftabs {
+    display: flex;
+}
+
+.luo_ix_ftabs a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 45px;
+    font-size: 18px;
+    color: #333;
+}
+
+.luo_ix_ftabs li:first-child a {
+    width: 170px;
+}
+
+.luo_ix_ftabs li:last-child a {
+    width: 120px;
+}
+
+.luo_ix_ftabs li.luo_is_on a {
+    color: #ff9d00;
+    box-shadow: inset 0 -3px 0 #ff9d00;
+}
+
+.luo_ix_write {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 28px;
+    padding: 0 14px;
+    border-radius: 3px;
+    background-color: #ff9d00;
+    color: #fff;
+    font-size: 14px;
+}
+
+.luo_ix_write:hover {
+    background-color: #ff8a00;
+}
+
+/* 游记行 */
+.luo_ix_note {
+    display: flex;
+    padding: 15px 0;
+    height: 180px;
+    box-sizing: border-box;
+}
+
+.luo_ix_note_img {
+    width: 220px;
+    height: 150px;
+    flex: none;
+    overflow: hidden;
+}
+
+.luo_ix_note_img img {
+    width: 220px;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.2s;
+}
+
+.luo_ix_note:hover .luo_ix_note_img img {
+    opacity: 0.92;
+}
+
+.luo_ix_note_main {
+    width: 455px;
+    margin-left: 25px;
+    min-width: 0;
+}
+
+.luo_ix_note_main h3 {
+    height: 26px;
+    margin-bottom: 10px;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 26px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.luo_ix_note_main h3 a {
+    color: #333;
+}
+
+.luo_ix_note:hover h3 a {
+    color: #ff9d00;
+}
+
+.luo_ix_note_main p {
+    height: 60px;
+    font-size: 14px;
+    line-height: 20px;
+    color: #666;
+    overflow: hidden;
+}
+
+.luo_ix_meta {
+    display: flex;
+    align-items: center;
+    height: 33px;
+    margin-top: 5px;
+    font-size: 14px;
+    color: #666;
+}
+
+.luo_ix_meta .luo_m_place {
+    margin-right: 12px;
+}
+
+.luo_ix_meta .luo_m_user {
+    margin-right: 12px;
+}
+
+.luo_ix_meta .luo_m_nums {
+    color: #999;
+}
+
+.luo_ix_meta .luo_m_ding {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #ff9d00;
+}
+
+.luo_ix_meta .luo_m_ding em {
+    font-style: normal;
+}
+
+.luo_ix_meta .luo_m_ding span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 33px;
+    background: url("../images/mfw/sprites9.png") no-repeat -60px 0;
+    background-size: 200px 200px;
+    font-size: 0;
+    color: transparent;
+}
+
+.luo_ix_micon {
+    display: inline-block;
+    width: 14px;
+    height: 16px;
+    margin-right: 5px;
+    vertical-align: -3px;
+    background: url("../images/mfw/sprites9.png") no-repeat 0 -50px;
+    background-size: 200px 200px;
+}
+
+.luo_ix_micon.eye {
+    width: 18px;
+    height: 14px;
+    background-position: -30px -50px;
+    vertical-align: -2px;
+}
+
+
+/* 新头部窄屏兜底 */
+@media (max-width: 1160px) {
+    .luo_ix_hd_wrap {
+        width: 100%;
+        padding: 0 16px;
+        box-sizing: border-box;
+    }
+    .luo_ix_nav > li > a {
+        padding: 0 10px;
+        font-size: 15px;
+    }
+    .luo_ix_focus {
+        height: 420px;
+    }
+    .luo_ix_container {
+        width: 100%;
+        padding: 0 16px;
+        box-sizing: border-box;
+    }
+    .luo_ix_entry {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+    }
+    .luo_ix_promo img {
+        width: 100%;
+        height: auto;
+    }
+    .luo_ix_body {
+        flex-direction: column;
+    }
+    .luo_ix_aside {
+        width: 100%;
+        margin: 0 0 24px;
+    }
+    .luo_ix_main {
+        width: 100%;
+    }
+    .luo_ix_note_main {
+        width: auto;
+        flex: 1;
+    }
+    .luo_ix_title,
+    .luo_ix_info {
+        left: 16px;
+        margin-left: 0;
+        width: calc(100% - 160px);
+    }
+    .luo_ix_srch {
+        left: 16px;
+        margin-left: 0;
+        width: calc(100% - 172px);
+        max-width: 538px;
+    }
+}
+
+
+/* 首屏飘雪 canvas */
+.luo_ix_snow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* ============================================================================
+   AI 行程助手：悬浮入口 + 流式面板 + 识图 + 语音
+   ============================================================================ */
+
+.luo_ai_fab {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    height: 50px;
+    padding: 0 18px 0 8px;
+    border-radius: 999px;
+    background-color: #1d222c;
+    color: #fff;
+    font-size: 13.5px;
+    letter-spacing: 0.2px;
+    box-shadow: 0 12px 34px -10px rgba(18, 22, 30, 0.55);
+    cursor: pointer;
+    transition: transform 0.22s, opacity 0.2s, box-shadow 0.22s;
+}
+
+.luo_ai_fab:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px -12px rgba(18, 22, 30, 0.6);
+}
+
+.luo_ai_fab.luo_is_hide {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+    pointer-events: none;
+}
+
+.luo_ai_fab_mark {
+    width: 34px;
+    height: 34px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffc25c, #ff8a00);
+    color: #fff;
+}
+
+.luo_ai_fab_mark svg {
+    width: 19px;
+    height: 19px;
+}
+
+.luo_ai_fab_dot {
+    width: 7px;
+    height: 7px;
+    margin-left: -2px;
+    border-radius: 50%;
+    background-color: #4ade80;
+    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.16);
+}
+
+/* 面板 */
+.luo_ai_panel {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 61;
+    display: flex;
+    flex-direction: column;
+    width: 404px;
+    height: 640px;
+    max-height: calc(100vh - 48px);
+    background-color: #fff;
+    border-radius: 22px;
+    box-shadow: 0 40px 90px -34px rgba(18, 22, 30, 0.45), 0 2px 10px rgba(18, 22, 30, 0.06),
+        0 0 0 1px rgba(18, 22, 30, 0.05);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+    pointer-events: none;
+    transition: opacity 0.24s ease, transform 0.3s cubic-bezier(0.2, 0.8, 0.25, 1),
+        box-shadow 0.2s;
+}
+
+.luo_ai_panel.luo_is_on {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+
+.luo_ai_panel.luo_is_drag {
+    box-shadow: 0 0 0 2px #ff9d00, 0 40px 90px -34px rgba(18, 22, 30, 0.45);
+}
+
+.luo_ai_head {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    height: 66px;
+    padding: 0 14px 0 16px;
+    border-bottom: 1px solid #f1f3f7;
+    background: linear-gradient(180deg, #fff8ee 0%, #ffffff 78%);
+}
+
+.luo_ai_hd_ava {
+    width: 36px;
+    height: 36px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ffc25c, #ff8a00);
+    color: #fff;
+    box-shadow: 0 6px 14px -6px rgba(255, 138, 0, 0.7);
+}
+
+.luo_ai_hd_ava svg {
+    width: 20px;
+    height: 20px;
+}
+
+.luo_ai_hd_txt {
+    flex: 1;
+    min-width: 0;
+}
+
+.luo_ai_hd_txt b {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #1b2029;
+    line-height: 1.25;
+}
+
+.luo_ai_hd_txt span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 2px;
+    font-size: 11px;
+    color: #9aa3b2;
+}
+
+.luo_ai_live {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: #3fce7c;
+    box-shadow: 0 0 0 2.5px rgba(63, 206, 124, 0.16);
+}
+
+.luo_ai_close {
+    width: 28px;
+    height: 28px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: #f4f6fa;
+    color: #8b93a3;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s, transform 0.2s;
+}
+
+.luo_ai_close svg {
+    width: 14px;
+    height: 14px;
+}
+
+.luo_ai_close:hover {
+    background-color: #eaedf3;
+    color: #333;
+    transform: rotate(90deg);
+}
+
+/* 消息区 */
+.luo_ai_body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 14px 10px;
+    background-color: #f7f8fa;
+    background-image: radial-gradient(circle at 100% 0, rgba(255, 157, 0, 0.07), transparent 46%);
+}
+
+.luo_ai_welcome {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 100%;
+    padding: 4px 2px 18px;
+}
+
+.luo_ai_welcome b {
+    display: block;
+    font-size: 19px;
+    font-weight: 600;
+    color: #1b2029;
+    letter-spacing: -0.2px;
+}
+
+.luo_ai_welcome p {
+    margin-top: 7px;
+    font-size: 12.5px;
+    line-height: 1.85;
+    color: #7c8494;
+}
+
+.luo_ai_cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-top: 14px;
+}
+
+.luo_ai_card {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 11px 12px;
+    text-align: left;
+    background-color: #fff;
+    border: 1px solid #ebeef4;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+}
+
+.luo_ai_card b {
+    font-size: 12.8px;
+    font-weight: 600;
+    color: #232833;
+}
+
+.luo_ai_card span {
+    font-size: 11px;
+    line-height: 1.4;
+    color: #9aa3b2;
+}
+
+.luo_ai_card:hover {
+    transform: translateY(-2px);
+    border-color: #ffcf8f;
+    box-shadow: 0 12px 22px -16px rgba(255, 138, 0, 0.75);
+}
+
+/* 气泡 */
+.luo_ai_msg {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.luo_ai_msg.me {
+    justify-content: flex-end;
+}
+
+.luo_ai_ava {
+    width: 28px;
+    height: 28px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #fff1d9, #ffe1b8);
+    color: #f08a00;
+}
+
+.luo_ai_ava svg {
+    width: 16px;
+    height: 16px;
+}
+
+.luo_ai_ava.me {
+    background-color: #e9edf3;
+    color: #77808f;
+    font-size: 10.5px;
+    font-weight: 600;
+}
+
+.luo_ai_stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    max-width: 80%;
+}
+
+.luo_ai_msg.me .luo_ai_stack {
+    align-items: flex-end;
+}
+
+.luo_ai_bubble {
+    padding: 10px 13px;
+    border-radius: 14px 14px 14px 5px;
+    background-color: #fff;
+    border: 1px solid #eef0f5;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #2b3038;
+    word-break: break-word;
+    box-shadow: 0 1px 2px rgba(20, 26, 38, 0.03);
+}
+
+.luo_ai_msg.me .luo_ai_bubble {
+    border-radius: 14px 14px 5px 14px;
+    border-color: transparent;
+    background: linear-gradient(135deg, #ffb03a, #ff8a00);
+    color: #fff;
+    box-shadow: 0 10px 20px -14px rgba(255, 138, 0, 0.95);
+}
+
+.luo_ai_bubble p {
+    margin: 0 0 6px;
+}
+
+.luo_ai_bubble p:last-child {
+    margin-bottom: 0;
+}
+
+.luo_ai_bubble ul {
+    margin: 2px 0 8px;
+    padding-left: 16px;
+    list-style: disc;
+}
+
+.luo_ai_bubble li {
+    margin-bottom: 3px;
+}
+
+.luo_ai_bubble b {
+    color: #171b22;
+}
+
+.luo_ai_msg.me .luo_ai_bubble b {
+    color: #fff;
+}
+
+.luo_ai_pic {
+    max-width: 200px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #eef0f5;
+    background-color: #fff;
+    box-shadow: 0 10px 20px -16px rgba(20, 26, 38, 0.5);
+}
+
+.luo_ai_pic img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* 气泡下的小工具 */
+.luo_ai_tools {
+    display: flex;
+    gap: 6px;
+    opacity: 0;
+    transform: translateY(-2px);
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.luo_ai_msg:hover .luo_ai_tools,
+.luo_ai_tools.luo_is_on {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+
+.luo_ai_tools button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 8px;
+    background-color: #fff;
+    border: 1px solid #eef0f5;
+    color: #8b93a3;
+    font-size: 11px;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+
+.luo_ai_tools svg {
+    width: 12px;
+    height: 12px;
+}
+
+.luo_ai_tools button:hover {
+    color: #f08a00;
+    border-color: #ffd79a;
+    background-color: #fffaf2;
+}
+
+.luo_ai_tools button.luo_is_ok {
+    color: #2ea86a;
+    border-color: #bfe8d2;
+    background-color: #f2fbf6;
+}
+
+/* 打字光标 */
+.luo_ai_bubble.luo_is_typing::after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 14px;
+    margin-left: 2px;
+    vertical-align: -2px;
+    background-color: #ff9d00;
+    animation: luoAiBlink 1s steps(2) infinite;
+}
+
+@keyframes luoAiBlink {
+    50% { opacity: 0; }
+}
+
+/* 输入区 */
+.luo_ai_dock {
+    flex: none;
+    padding: 10px 12px 8px;
+    background-color: #fff;
+    border-top: 1px solid #f1f3f7;
+}
+
+.luo_ai_attach {
+    display: none;
+    align-items: center;
+    gap: 9px;
+    padding: 0 2px 9px;
+}
+
+.luo_ai_attach.luo_is_on {
+    display: flex;
+}
+
+.luo_ai_thumb {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    flex: none;
+    border-radius: 11px;
+    overflow: hidden;
+    border: 1px solid #eef0f5;
+}
+
+.luo_ai_thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.luo_ai_thumb button {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 17px;
+    height: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: rgba(20, 24, 32, 0.62);
+    color: #fff;
+    cursor: pointer;
+}
+
+.luo_ai_thumb svg {
+    width: 9px;
+    height: 9px;
+}
+
+.luo_ai_attach_tip {
+    font-size: 11.5px;
+    color: #98a0ae;
+}
+
+.luo_ai_form {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px 8px 6px;
+    border: 1px solid #e7eaf1;
+    border-radius: 16px;
+    background-color: #fbfbfd;
+    transition: border-color 0.18s, box-shadow 0.18s, background-color 0.18s;
+}
+
+.luo_ai_form:focus-within {
+    border-color: #ffc069;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(255, 157, 0, 0.1);
+}
+
+.luo_ai_form textarea {
+    width: 100%;
+    min-height: 24px;
+    max-height: 92px;
+    padding: 2px 4px;
+    border: none;
+    background: none;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #2b3038;
+    resize: none;
+    outline: none;
+}
+
+.luo_ai_form textarea::placeholder {
+    color: #aab1bd;
+}
+
+.luo_ai_toolbar {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.luo_ai_grow {
+    flex: 1;
+}
+
+.luo_ai_iconbtn {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    color: #8b93a3;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.luo_ai_iconbtn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.luo_ai_iconbtn:hover {
+    background-color: #f2f4f9;
+    color: #f08a00;
+}
+
+.luo_ai_send {
+    width: 32px;
+    height: 32px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ffb03a, #ff8a00);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 6px 14px -8px rgba(255, 138, 0, 0.9);
+    transition: transform 0.15s, filter 0.15s;
+}
+
+.luo_ai_send svg {
+    width: 17px;
+    height: 17px;
+    transform: translateX(1px);
+}
+
+.luo_ai_send:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+}
+
+/* 录音条 */
+.luo_ai_rec {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px 9px 12px;
+    border-radius: 14px;
+    background-color: #fff4f2;
+    border: 1px solid #ffd9d4;
+}
+
+.luo_ai_dock.luo_is_rec .luo_ai_rec {
+    display: flex;
+}
+
+.luo_ai_dock.luo_is_rec .luo_ai_form,
+.luo_ai_dock.luo_is_rec .luo_ai_attach {
+    display: none;
+}
+
+.luo_ai_dock.luo_is_asr .luo_ai_form {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.luo_ai_rec_dot {
+    width: 8px;
+    height: 8px;
+    flex: none;
+    border-radius: 50%;
+    background-color: #ec5b52;
+    animation: luoRecDot 1.1s infinite;
+}
+
+@keyframes luoRecDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.78); }
+}
+
+.luo_ai_wave {
+    display: flex;
+    align-items: center;
+    gap: 2.5px;
+    height: 16px;
+}
+
+.luo_ai_wave i {
+    width: 3px;
+    height: 6px;
+    border-radius: 2px;
+    background-color: #ec5b52;
+    animation: luoWave 1s infinite ease-in-out;
+}
+
+.luo_ai_wave i:nth-child(2) { animation-delay: 0.12s; }
+.luo_ai_wave i:nth-child(3) { animation-delay: 0.24s; }
+.luo_ai_wave i:nth-child(4) { animation-delay: 0.36s; }
+.luo_ai_wave i:nth-child(5) { animation-delay: 0.48s; }
+
+@keyframes luoWave {
+    0%, 100% { height: 5px; }
+    50% { height: 15px; }
+}
+
+.luo_ai_rec b {
+    font-size: 12.5px;
+    color: #c8433b;
+    font-variant-numeric: tabular-nums;
+}
+
+.luo_ai_rec_tip {
+    flex: 1;
+    font-size: 11px;
+    color: #c98d88;
+}
+
+.luo_ai_rec_stop {
+    width: 30px;
+    height: 30px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: #ec5b52;
+    color: #fff;
+    cursor: pointer;
+    transition: filter 0.15s;
+}
+
+.luo_ai_rec_stop svg {
+    width: 15px;
+    height: 15px;
+    transform: translateX(1px);
+}
+
+.luo_ai_rec_stop:hover {
+    filter: brightness(1.06);
+}
+
+.luo_ai_foot {
+    margin-top: 7px;
+    text-align: center;
+    font-size: 10.5px;
+    color: #b3b9c5;
+}
+
+/* 合成语音时的小提示 */
+.luo_ai_tts_tip {
+    position: absolute;
+    left: 50%;
+    top: 74px;
+    z-index: 5;
+    transform: translateX(-50%);
+    padding: 6px 13px;
+    border-radius: 999px;
+    background-color: rgba(28, 32, 40, 0.86);
+    color: #fff;
+    font-size: 11.5px;
+    pointer-events: none;
+}
+
+@media (max-width: 560px) {
+    .luo_ai_fab {
+        right: 16px;
+        bottom: 16px;
+    }
+    .luo_ai_panel {
+        right: 12px;
+        left: 12px;
+        bottom: 12px;
+        width: auto;
+        height: calc(100vh - 24px);
+    }
+}
+
+/* ============================================================================
+   移动端适配（≤767px）：单列布局，铺满手机屏宽
+   ============================================================================ */
+@media (max-width: 1023px) {
+    html,
+    body {
+        overflow-x: hidden;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    .luo_container,
+    .luo_ix_container,
+    .luo_ix_hd_wrap {
+        width: auto;
+        max-width: none;
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    /* ---------- 头部 ---------- */
+    .luo_ix_hd {
+        height: auto;
+    }
+
+    .luo_ix_hd_wrap {
+        height: auto;
+        flex-wrap: wrap;
+    }
+
+    .luo_ix_logo {
+        width: 136px;
+        height: 48px;
+    }
+
+    .luo_ix_right {
+        margin-left: auto;
+        gap: 8px;
+    }
+
+    .luo_ix_right .luo_ix_ic {
+        display: none;
+    }
+
+    .luo_ix_right .txt {
+        font-size: 13px;
+    }
+
+    .luo_ix_nav {
+        order: 3;
+        width: 100%;
+        height: 40px;
+        padding-left: 0;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .luo_ix_nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .luo_ix_nav > li {
+        flex: 0 0 auto;
+        height: 40px;
+    }
+
+    .luo_ix_nav > li > a {
+        height: 40px;
+        padding: 0 11px;
+        font-size: 13.5px;
+    }
+
+    .luo_ix_drop,
+    .luo_ix_caret,
+    .luo_ix_split {
+        display: none !important;
+    }
+
+    /* ---------- 首页首屏 ---------- */
+    .luo_ix_focus {
+        height: 262px;
+    }
+
+    .luo_ix_thumbs,
+    .luo_ix_more,
+    .luo_ix_info {
+        display: none !important;
+    }
+
+    .luo_ix_title {
+        left: 14px;
+        right: 14px;
+        top: 12px;
+        width: auto;
+        margin-left: 0;
+    }
+
+    .luo_ix_date {
+        font-size: 19px;
+        line-height: 24px;
+    }
+
+    .luo_ix_date .luo_day {
+        font-size: 27px;
+    }
+
+    .luo_ix_title h3 {
+        margin-top: 4px;
+        font-size: 15px;
+        line-height: 1.5;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .luo_ix_srch {
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        width: auto;
+        margin-left: 0;
+        padding: 8px;
+        border-radius: 8px;
+    }
+
+    .luo_ix_tabs {
+        display: none;
+    }
+
+    .luo_ix_bar input {
+        height: 34px;
+        padding: 0 12px;
+        font-size: 13px;
+    }
+
+    .luo_ix_bar .luo_ix_btn,
+    .luo_ix_bar button {
+        height: 34px;
+        padding: 0 15px;
+        font-size: 13px;
+    }
+
+    /* ---------- 服务入口 ---------- */
+    .luo_ix_entries {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding-top: 14px;
+    }
+
+    .luo_ix_entry {
+        flex: 0 0 136px;
+        margin: 0 0 8px;
+    }
+
+    /* ---------- 广告位 ---------- */
+    .luo_ix_promo {
+        margin-top: 10px;
+    }
+
+    .luo_ix_promo img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 6px;
+    }
+
+    /* ---------- 主体：两栏改单列 ---------- */
+    .luo_ix_body {
+        flex-direction: column;
+        margin-top: 14px;
+        padding-bottom: 24px;
+    }
+
+    .luo_ix_main {
+        order: 1;
+        width: 100%;
+    }
+
+    .luo_ix_aside {
+        order: 2;
+        width: 100%;
+        margin: 18px 0 0;
+    }
+
+    .luo_ix_safety img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* ---------- 游记 / 攻略卡片 ---------- */
+    .luo_note__link {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .luo_note__pic {
+        width: 100%;
+        height: 196px;
+    }
+
+    .luo_note__title {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .luo_rows {
+        gap: 18px;
+        padding-top: 12px;
+    }
+
+    /* ---------- 列表页 ---------- */
+    .luo_list_layout {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding-bottom: 24px;
+    }
+
+    .luo_filter_group {
+        padding-bottom: 12px;
+        margin-bottom: 12px;
+    }
+
+    .luo_page_head {
+        padding: 8px 0 12px;
+    }
+
+    .luo_page_head h1 {
+        font-size: 20px;
+    }
+
+    /* ---------- 详情页 ---------- */
+    .luo_detail_layout {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 14px 0 30px;
+    }
+
+    .luo_detail_layout > .luo_side {
+        display: block;
+        width: 100%;
+    }
+
+    .luo_side_card {
+        margin-bottom: 12px;
+    }
+
+    /* ---------- 登录 / 注册 ---------- */
+    .luo_auth_card {
+        width: 100% !important;
+        padding: 22px 18px !important;
+    }
+
+    /* ---------- 个人中心 ---------- */
+    .luo_profile_head {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-top: 18px;
+    }
+
+    .luo_profile_head h1 {
+        font-size: 18px;
+    }
+
+    .luo_profile_ops {
+        width: 100%;
+        margin-left: 0;
+        justify-content: flex-end;
+    }
+
+    .luo_stat_row {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .luo_stat {
+        flex: 1 1 45%;
+    }
+
+    .luo_tabs {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .luo_tabs button {
+        flex: 0 0 auto;
+    }
+
+    /* ---------- 页脚 ---------- */
+    .luo_footer {
+        padding: 20px 0;
+    }
+
+    .luo_footer__text {
+        font-size: 11.5px;
+        line-height: 1.85;
+    }
+
+    /* ---------- 后台 ---------- */
+    .luo_adm_layout {
+        flex-direction: column;
+    }
+
+    .luo_adm_aside {
+        position: static;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        align-items: center;
+        overflow-x: auto;
+    }
+
+    .luo_adm_brand {
+        flex: 0 0 auto;
+    }
+
+    .luo_adm_menu {
+        display: flex;
+        flex-direction: row;
+        gap: 2px;
+        padding: 0 8px;
+        overflow-x: auto;
+    }
+
+    .luo_adm_menu__group {
+        display: none;
+    }
+
+    .luo_adm_aside__foot {
+        display: none;
+    }
+
+    .luo_adm_main {
+        width: 100%;
+    }
+
+    .luo_adm_body {
+        padding: 14px;
+    }
+
+    .luo_adm_cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .luo_adm_charts {
+        grid-template-columns: 1fr;
+    }
+
+    .luo_adm_table_wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .luo_adm_table {
+        min-width: 560px;
+    }
+
+    .luo_adm_toolbar {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .luo_adm_dialog {
+        width: 92vw;
+        max-width: 420px;
+    }
+}
+
+/* 移动端补充：首页游记卡片改竖排 */
+@media (max-width: 1023px) {
+    .luo_ix_note {
+        flex-direction: column;
+        height: auto;
+        padding: 12px 0 14px;
+        border-bottom: 1px solid #f0f1f4;
+    }
+
+    .luo_ix_note_img,
+    .luo_ix_note_img img {
+        width: 100%;
+        height: 196px;
+    }
+
+    .luo_ix_note_main {
+        width: 100%;
+        margin: 10px 0 0;
+    }
+
+    .luo_ix_note_main h3 {
+        height: auto;
+        margin-bottom: 6px;
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .luo_ix_meta {
+        height: auto;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        font-size: 12.5px;
+    }
+
+    .luo_ix_fnav {
+        height: auto;
+        padding-bottom: 8px;
+        gap: 8px;
+    }
+
+    .luo_ix_write {
+        height: 26px;
+        padding: 0 11px;
+        font-size: 12.5px;
+    }
+
+    .luo_ix_nav {
+        padding-right: 14px;
+    }
+}
+
+/* 移动端补充：首屏按原图比例显示，去掉与图内文字重复的标题 */
+@media (max-width: 1023px) {
+    .luo_ix_focus {
+        height: 206px;
+    }
+
+    .luo_ix_title h3 {
+        display: none;
+    }
+
+    .luo_ix_date {
+        font-size: 17px;
+        line-height: 22px;
+        opacity: 0.92;
+    }
+
+    .luo_ix_date .luo_day {
+        font-size: 24px;
+    }
+
+    .luo_ix_srch {
+        bottom: 12px;
+    }
+}
+
+/* 移动端补充：后台侧栏改为顶部横条（原本 <760px 被直接隐藏） */
+@media (max-width: 1023px) {
+    .luo_adm_aside {
+        display: flex !important;
+        flex-direction: row;
+        align-items: stretch;
+        width: 100%;
+        height: auto;
+        position: static;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .luo_adm_aside::-webkit-scrollbar {
+        display: none;
+    }
+
+    .luo_adm_brand {
+        display: flex;
+        align-items: center;
+        padding: 0 12px;
+        flex: 0 0 auto;
+    }
+
+    .luo_adm_menu {
+        flex-direction: row;
+        align-items: center;
+        flex: 0 0 auto;
+        padding: 0 6px;
+    }
+
+    .luo_adm_menu__group {
+        display: none;
+    }
+
+    .luo_adm_menu a {
+        flex: 0 0 auto;
+        height: 34px;
+        margin: 0 2px;
+        padding: 0 10px;
+        font-size: 12.5px;
+        border-radius: 6px;
+        white-space: nowrap;
+    }
+
+    .luo_adm_menu a i {
+        margin-right: 4px;
+    }
+
+    .luo_adm_top {
+        height: auto;
+        padding: 10px 14px;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .luo_adm_top__crumb {
+        font-size: 12.5px;
+    }
+
+    .luo_adm_pager {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+}
+
+/* 移动端补充：后台表格保持最小宽度并可横向滑动 */
+@media (max-width: 1023px) {
+    .luo_adm_table_wrap {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .luo_adm_table {
+        width: 720px !important;
+        min-width: 720px !important;
+        table-layout: auto !important;
+    }
+
+    .luo_adm_table th,
+    .luo_adm_table td {
+        white-space: nowrap;
+    }
+
+    .luo_adm_table td img {
+        max-width: 90px;
+    }
+}
+
+/* ============================================================================
+   滚动增强：头部投影 + 回到顶部（onscroll，全站生效）
+   ============================================================================ */
+.luo_ix_hd {
+    transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.luo_ix_hd.luo_is_scrolled {
+    box-shadow: 0 6px 20px -12px rgba(24, 28, 38, 0.45);
+}
+
+.luo_backtop {
+    position: fixed;
+    right: 26px;
+    bottom: 88px;
+    z-index: 55;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.94);
+    color: #6b7484;
+    box-shadow: 0 8px 22px -10px rgba(24, 28, 38, 0.45), 0 0 0 1px rgba(24, 28, 38, 0.06);
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.22s, transform 0.22s, color 0.18s;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.luo_backtop svg {
+    width: 18px;
+    height: 18px;
+}
+
+.luo_backtop.luo_is_on {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+
+.luo_backtop:hover {
+    color: var(--luo_orange);
+}
+
+@media (max-width: 1023px) {
+    .luo_backtop {
+        right: 14px;
+        bottom: 76px;
+        width: 38px;
+        height: 38px;
+    }
+}
+
+/* ============================================================================
+   首屏文字层：原版 KV 图里已自带日期/标题，DOM 再画一遍会重影，故只保留图片层
+   ============================================================================ */
+.luo_ix_title,
+.luo_ix_info {
+    display: none;
+}
+
+/* ============================================================================
+   详情页：收藏按钮 / 评论表单
+   ============================================================================ */
+.luo_like_row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.luo_fav_btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 32px;
+    padding: 0 14px;
+    border: 1px solid var(--luo_line);
+    border-radius: 999px;
+    background-color: #fff;
+    color: var(--luo_text_sub);
+    font-size: 13px;
+    cursor: pointer;
+    transition: color 0.18s, border-color 0.18s, background-color 0.18s;
+}
+
+.luo_fav_btn:hover {
+    color: var(--luo_orange);
+    border-color: #ffcf8f;
+}
+
+.luo_fav_btn.luo_is_on {
+    color: #fff;
+    border-color: var(--luo_orange);
+    background-color: var(--luo_orange);
+}
+
+.luo_cm_empty {
+    padding: 12px 0 6px;
+    color: var(--luo_text_weak);
+    font-size: 13px;
+}
+
+.luo_cm_login {
+    margin: 14px 0 4px;
+    font-size: 13px;
+    color: var(--luo_text_weak);
+}
+
+.luo_cm_login a {
+    color: var(--luo_orange);
+    border-bottom: 1px solid transparent;
+}
+
+.luo_cm_login a:hover {
+    border-bottom-color: var(--luo_orange);
+}
+
+.luo_cm_form {
+    margin: 16px 0 6px;
+    padding: 12px;
+    border: 1px solid var(--luo_line);
+    border-radius: var(--luo_radius);
+    background-color: #fbfbfd;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.luo_cm_form:focus-within {
+    border-color: #ffcf8f;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(255, 157, 0, 0.08);
+}
+
+.luo_cm_form textarea {
+    width: 100%;
+    border: 0;
+    background: none;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--luo_text);
+    resize: vertical;
+    outline: none;
+}
+
+.luo_cm_ops {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+}
+
+.luo_cm_ops span {
+    font-size: 11.5px;
+    color: var(--luo_text_weak);
+    font-variant-numeric: tabular-nums;
+}
+
+.luo_cm.is_new {
+    animation: luoCmIn 0.28s ease;
+}
+
+@keyframes luoCmIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
+}
+
+.luo_stars em {
+    margin-left: 8px;
+    font-style: normal;
+    font-size: 11.5px;
+    color: var(--luo_text_weak);
+}
+
+/* ============================================================================
+   发布游记 / 我的游记
+   ============================================================================ */
+.luo_pub_card {
+    width: 680px !important;
+    margin: 4px 0 46px;
+    padding: 26px 28px 22px !important;
+}
+
+.luo_pub_row {
+    display: flex;
+    gap: 14px;
+}
+
+.luo_pub_row .luo_field {
+    flex: 1;
+    min-width: 0;
+}
+
+.luo_pub_card select,
+.luo_pub_card textarea {
+    width: 100%;
+}
+
+.luo_pub_ops {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+}
+
+.luo_pub_ops span {
+    flex: none;
+    white-space: nowrap;
+    font-size: 12px;
+    color: var(--luo_text_weak);
+}
+
+.luo_pub_ops .luo_btn {
+    width: auto;
+    min-width: 128px;
+    height: 38px;
+    padding: 0 26px;
+}
+
+.luo_my_bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 0 14px;
+}
+
+.luo_my_bar span {
+    font-size: 12.5px;
+    color: var(--luo_text_weak);
+}
+
+.luo_note {
+    position: relative;
+}
+
+.luo_del {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background-color: #fff;
+    border: 1px solid var(--luo_line);
+    color: var(--luo_text_weak);
+    font-size: 11.5px;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.luo_del:hover {
+    color: #d9534f;
+    border-color: #f0b7b5;
+}
+
+@media (max-width: 1023px) {
+    .luo_pub_card {
+        width: 100% !important;
+        padding: 18px 16px !important;
+    }
+
+    .luo_pub_row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+/* ============================================================================
+   平板档（768-1023）：单列但保留首屏高度，避免 1120 版心被裁
+   ============================================================================ */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .luo_container,
+    .luo_ix_container,
+    .luo_ix_hd_wrap {
+        width: auto;
+        max-width: none;
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .luo_ix_focus {
+        height: 376px;
+    }
+
+    .luo_ix_srch {
+        left: 50%;
+        right: auto;
+        width: 520px;
+        margin-left: -260px;
+        bottom: 22px;
+    }
+
+    .luo_ix_entries {
+        justify-content: flex-start;
+        gap: 10px;
+    }
+
+    .luo_ix_note_img,
+    .luo_ix_note_img img {
+        height: 260px;
+    }
+
+    .luo_note__pic {
+        height: 260px;
+    }
+
+    .luo_pub_card {
+        width: 100% !important;
+    }
+}
+
+/* 首屏 KV 是 3:1 长图，窄屏不要硬裁两侧：留黑边完整显示 */
+@media (max-width: 1023px) {
+    .luo_ix_focus {
+        height: 196px;
+        background-color: #12151a;
+    }
+
+    .luo_ix_nav {
+        -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
+        mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
+    }
+
+    .luo_ix_slide img {
+        object-fit: contain;
+        background-color: #14171c;
+    }
+
+    .luo_ix_srch {
+        bottom: 8px;
+        background-color: rgba(12, 14, 18, 0.78);
+    }
+}
+
+/* ============================================================================
+   移动端预览：一个按钮切到满屏手机视图
+   ============================================================================ */
+.luo_mview_btn {
+    position: fixed;
+    left: 22px;
+    bottom: 26px;
+    z-index: 56;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 14px 0 10px;
+    border: 0;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.96);
+    color: #4a5262;
+    font-size: 12.5px;
+    box-shadow: 0 10px 26px -14px rgba(20, 24, 34, 0.5), 0 0 0 1px rgba(20, 24, 34, 0.06);
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transition: color 0.18s, transform 0.18s;
+}
+
+.luo_mview_btn:hover {
+    color: var(--luo_orange);
+    transform: translateY(-1px);
+}
+
+.luo_mview_btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+body.luo_is_previewing .luo_mview_btn {
+    display: none;
+}
+
+.luo_mview_mask {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background-color: #e9ecf2;
+}
+
+.luo_mview_mask.luo_is_on {
+    display: flex;
+}
+
+.luo_mview_mask iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background-color: #fff;
+}
+
+/* 手机视图：按屏高换算宽度，铺满整屏，无设备边框 */
+.luo_mview_phone {
+    height: 100vh;
+    width: calc(100vh * 390 / 844);
+    max-width: 100vw;
+    background-color: #fff;
+    box-shadow: 0 0 0 1px rgba(20, 24, 34, 0.08);
+}
+
+.luo_mview_close {
+    position: fixed;
+    top: 14px;
+    right: 16px;
+    z-index: 1000;
+    height: 34px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 999px;
+    background-color: rgba(20, 24, 34, 0.86);
+    color: #fff;
+    font-size: 12.5px;
+    cursor: pointer;
+}
+
+.luo_mview_close:hover {
+    background-color: rgba(20, 24, 34, 1);
+}
+
+@media (max-width: 767px) {
+    .luo_mview_btn {
+        left: 12px;
+        bottom: 16px;
+        height: 36px;
+        padding: 0 11px 0 8px;
+        font-size: 11.5px;
+    }
+
+    .luo_mview_btn span {
+        display: none;
+    }
+
+    .luo_mview_phone {
+        width: 100vw;
+    }
+}
+
+/* ============================================================================
+   追加：去旅行（当地游）/ APP / 目的地 三页按原站版式还原
+   luoyabo | 409 | 2026-12-14 | DeepSeek-V4.1-Flash
+   约定：全部写进本文件（全站唯一外部样式表），类名一律 luo_ 前缀，资源全本地
+   ============================================================================ */
+
+/* ---------- 12. 去旅行 · 当地游（luo_ld_*） ---------- */
+.luo_ld_wrap { width: 1000px; margin: 0 auto; }
+
+/* 标题条 + 搜索 */
+.luo_ld_bar { height: auto; padding: 15px 0; line-height: 40px; }
+.luo_ld_title { float: left; font-size: 24px; color: #000; letter-spacing: 2px; }
+.luo_ld_title_ico {
+    float: left; margin: 4px 10px 0 0; width: 28px; height: 32px;
+    background: var(--luo_orange); border-radius: 4px; position: relative;
+}
+.luo_ld_title_ico::before {
+    content: ""; position: absolute; left: 7px; top: 7px; width: 14px; height: 14px;
+    border: 2px solid #fff; border-radius: 50%;
+}
+.luo_ld_title_ico::after {
+    content: ""; position: absolute; left: 6px; bottom: 5px; width: 16px; height: 6px;
+    background: #fff; border-radius: 0 0 8px 8px;
+}
+.luo_ld_search { float: left; margin-left: 34px; }
+.luo_ld_search input {
+    float: left; width: 430px; height: 34px; padding: 0 12px; box-sizing: border-box;
+    border: 2px solid var(--luo_orange); border-right: 0; font-size: 14px; color: #333;
+    outline: none; background: #fff;
+}
+.luo_ld_search button {
+    float: left; width: 62px; height: 34px; border: 0; cursor: pointer;
+    background: var(--luo_orange); color: #fff; font-size: 18px; line-height: 34px;
+}
+.luo_ld_search button:hover { background: var(--luo_orange_deep); }
+
+/* 品类导航 + banner */
+.luo_ld_top { position: relative; margin-bottom: 35px; }
+.luo_ld_side { float: left; width: 260px; }
+.luo_ld_cat { list-style: none; margin: 0; padding: 0 0 2px; border: 2px solid var(--luo_orange); border-bottom: 0; background: #fff; }
+.luo_ld_cat li {
+    position: relative; height: 45px; padding: 11px 20px 10px 50px; box-sizing: content-box;
+    border-bottom: 1px solid #f1f1f1; font-size: 12px; line-height: 20px; background: #fff;
+    transition: transform .3s ease-in-out .1s;
+}
+.luo_ld_cat li:last-child { border-bottom: 2px solid var(--luo_orange); }
+.luo_ld_cat li::before {
+    content: ""; position: absolute; left: 14px; top: 16px; width: 24px; height: 24px;
+    border-radius: 50%; background: #fff3e0; border: 1px solid #ffd9a0;
+}
+.luo_ld_cat li::after {
+    content: ""; position: absolute; left: 22px; top: 24px; width: 8px; height: 8px;
+    border-radius: 50%; background: var(--luo_orange);
+}
+.luo_ld_cat li h3 { margin: 0 0 3px; height: 24px; font-size: 16px; font-weight: normal; color: #333; line-height: 24px; }
+.luo_ld_cat li a { float: left; margin-right: 10px; color: #666; white-space: nowrap; }
+.luo_ld_cat li a:hover { color: #ff7000; }
+.luo_ld_cat li.luo_is_on {
+    margin: -2px -2px -1px -2px; padding-left: 50px; z-index: 5;
+    border: 2px solid var(--luo_orange); border-right: 0;
+}
+.luo_ld_cat li.luo_is_on h3 { color: var(--luo_orange); }
+
+.luo_ld_panel {
+    position: absolute; left: 259px; top: 0; width: 600px; min-height: 458px; z-index: 6;
+    border: 2px solid var(--luo_orange); margin-left: -1px; background: #fff;
+    font-size: 12px; line-height: 20px; display: none;
+}
+.luo_ld_panel.luo_is_show { display: block; }
+.luo_ld_panel_bd { padding: 30px 30px 20px; }
+.luo_ld_dl { margin: 0 0 20px; padding-left: 65px; }
+.luo_ld_dl dt { float: left; margin-left: -65px; width: 46px; text-align: right; font-size: 14px; font-weight: bold; color: #333; }
+.luo_ld_dl dd { margin: 0; color: #333; }
+.luo_ld_dl dd a { color: #333; margin-right: 4px; }
+.luo_ld_dl dd a:hover { color: var(--luo_orange); }
+.luo_ld_dl dd .luo_ld_split { display: inline-block; margin: 0 6px; width: 1px; height: 10px; background: #e6e6e6; vertical-align: middle; }
+
+.luo_ld_banner {
+    display: block; float: right; width: 730px; height: 401px; position: relative; overflow: hidden;
+    background: #d9e6ef url("../images/banner.jpg") center/cover no-repeat;
+}
+.luo_ld_banner::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.28) 55%, rgba(0,0,0,0) 100%);
+}
+.luo_ld_banner_in { position: absolute; left: 42px; top: 96px; z-index: 2; color: #fff; }
+.luo_ld_banner_in h2 { margin: 0 0 10px; font-size: 34px; font-weight: normal; letter-spacing: 2px; }
+.luo_ld_banner_in p { margin: 0 0 22px; font-size: 15px; opacity: .92; }
+.luo_ld_banner_btn {
+    display: inline-block; padding: 0 26px; height: 40px; line-height: 40px; border-radius: 20px;
+    background: var(--luo_orange); color: #fff; font-size: 15px;
+}
+.luo_ld_banner_btn:hover { background: var(--luo_orange_deep); color: #fff; }
+.luo_ld_banner_tags { position: absolute; left: 42px; bottom: 34px; z-index: 2; }
+.luo_ld_banner_tags span {
+    display: inline-block; margin-right: 26px; color: #fff; font-size: 13px; opacity: .95;
+}
+.luo_ld_banner_tags i {
+    display: inline-block; margin-right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--luo_orange);
+    vertical-align: middle;
+}
+
+/* 品类图标条 */
+.luo_ld_navbar { list-style: none; margin: 0 0 35px; padding: 0; display: flex; height: 102px; border: 1px solid #f1f1f1; }
+.luo_ld_navbar li {
+    flex: 1; margin-left: -1px; background: #fafafa; border-bottom: 2px solid #ddd; text-align: center;
+    font-size: 12px; line-height: 16px;
+}
+.luo_ld_navbar li:first-child { margin-left: 0; }
+.luo_ld_navbar li a { display: block; height: 100px; color: inherit; border-left: 1px solid #f1f1f1; transition: all .2s linear; }
+.luo_ld_navbar li:first-child a { border-left: 0; }
+.luo_ld_navbar li i {
+    display: block; margin: 24px auto 8px; width: 36px; height: 36px; line-height: 36px;
+    border-radius: 50%; background: var(--luo_c, #f97a2c); color: #fff; font-size: 16px; font-style: normal;
+}
+.luo_ld_navbar li a:hover { color: #fff; }
+.luo_ld_navbar li.luo_is_on a { background: #fff; box-shadow: inset 0 -2px 0 currentColor; }
+.luo_ld_navbar .luo_ld_c1 { --luo_c: #f97a2c; }
+.luo_ld_navbar .luo_ld_c2 { --luo_c: #21c9c3; }
+.luo_ld_navbar .luo_ld_c3 { --luo_c: #2296f0; }
+.luo_ld_navbar .luo_ld_c4 { --luo_c: #6159ef; }
+.luo_ld_navbar .luo_ld_c5 { --luo_c: #ec5775; }
+.luo_ld_navbar .luo_ld_c6 { --luo_c: #e8552d; }
+.luo_ld_navbar li { color: var(--luo_c); border-bottom-color: var(--luo_c); }
+.luo_ld_navbar li a:hover { background: var(--luo_c); color: #fff; }
+.luo_ld_navbar li a:hover span { color: #fff; }
+
+/* 模块通用头 */
+.luo_ld_mod { margin-bottom: 55px; }
+.luo_ld_hd { height: auto; margin-bottom: 15px; padding: 10px 0; border-bottom: 1px solid #f1f1f1; line-height: 30px; }
+.luo_ld_hd h2 { float: left; width: 170px; margin: 0; font-size: 24px; font-weight: normal; color: #333; }
+.luo_ld_hd--center h2 { float: none; width: auto; text-align: center; }
+.luo_ld_tabs { float: left; margin: 0; padding: 0; list-style: none; font-size: 16px; }
+.luo_ld_tabs li { float: left; }
+.luo_ld_tabs button {
+    display: inline-block; float: left; margin-right: 10px; padding: 0 6px; border: 0; background: none;
+    border-radius: 2px; color: #333; font-size: 16px; line-height: 30px; cursor: pointer;
+}
+.luo_ld_tabs button.luo_is_on { background: #ff8a00; color: #fff; }
+
+/* 商品卡片：4 列，238px 宽 */
+.luo_ld_cards { list-style: none; margin: 0 -15px 0 0; padding: 0; }
+.luo_ld_cards li { float: left; width: 238px; margin: 0 15px 15px 0; }
+.luo_ld_cards a { display: block; position: relative; height: 234px; font-size: 14px; }
+.luo_ld_cards a:hover { background: #f8f8f8; }
+.luo_ld_cards .luo_ld_img { height: 134px; background: #e5e5e5; position: relative; overflow: hidden; }
+.luo_ld_cards .luo_ld_img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.luo_ld_cards .luo_ld_tag {
+    position: absolute; left: 0; top: 0; padding: 0 7px; line-height: 26px;
+    background: rgba(0, 0, 0, .7); color: #fff; font-size: 12px;
+}
+.luo_ld_cards .luo_ld_cap {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 75px; padding: 5px 10px 18px; box-sizing: border-box;
+    border: 1px solid #f1f1f1; background: #fff; transition: height .2s ease-in-out .1s, background .2s;
+}
+.luo_ld_cards h3 {
+    height: 40px; margin: 0 0 15px; font-weight: normal; color: #000; line-height: 21px; overflow: hidden;
+    transition: height .2s ease-in-out .1s;
+}
+.luo_ld_cards a:hover .luo_ld_cap { height: 115px; background: #f9f9f9; }
+.luo_ld_cards a:hover h3 { height: 80px; }
+.luo_ld_cards .luo_ld_price { color: #ff8a00; }
+.luo_ld_cards .luo_ld_price b { font-size: 22px; font-weight: normal; }
+.luo_ld_cards .luo_ld_sell {
+    float: right; padding-top: 8px; max-width: 104px; font-size: 12px; color: #666;
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.luo_ld_empty { padding: 40px 0; text-align: center; color: #999; font-size: 14px; }
+
+/* 自由行攻略 3 列 */
+.luo_ld_gl { list-style: none; margin: 0 -20px 0 0; padding: 0; }
+.luo_ld_gl li { float: left; width: 320px; margin: 0 20px 0 0; }
+.luo_ld_gl a { display: block; position: relative; height: 214px; overflow: hidden; }
+.luo_ld_gl img { width: 100%; height: 180px; object-fit: cover; display: block; }
+.luo_ld_gl p {
+    margin: 0; height: 34px; line-height: 34px; font-size: 14px; color: #333;
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.luo_ld_gl a:hover p { color: var(--luo_orange); }
+.luo_ld_gl .luo_ld_more { position: absolute; right: 0; top: 146px; padding: 0 10px; line-height: 26px; background: rgba(0,0,0,.6); color: #fff; font-size: 12px; }
+
+/* 服务保障 */
+.luo_ld_cols { list-style: none; margin: 0; padding: 0; }
+.luo_ld_cols li { float: left; width: 33.33%; text-align: center; padding: 10px 20px; box-sizing: border-box; }
+.luo_ld_cols .luo_ld_ico {
+    display: block; margin: 0 auto 12px; width: 56px; height: 56px; border-radius: 50%;
+    background: #fff3e0; position: relative;
+}
+.luo_ld_cols .luo_ld_ico::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px;
+    border: 2px solid var(--luo_orange); border-radius: 4px;
+}
+.luo_ld_cols .luo_ld_ico2::after { border-radius: 50%; }
+.luo_ld_cols .luo_ld_ico3::after { border-radius: 50% 50% 4px 4px; }
+.luo_ld_cols h3 { margin: 0 0 6px; font-size: 18px; font-weight: normal; color: #333; }
+.luo_ld_cols p { margin: 0; font-size: 12px; line-height: 20px; color: #666; }
+
+/* ---------- 13. APP 下载页（luo_app_*） ---------- */
+.luo_app_wrap { width: 1000px; margin: 0 auto; padding: 30px 0 60px; }
+.luo_app_main { display: flex; align-items: center; justify-content: space-between; }
+.luo_app_left { width: 380px; text-align: center; }
+.luo_app_phone {
+    width: 262px; height: 508px; margin: 0 auto 18px; border: 10px solid #2b2b2b; border-radius: 30px;
+    background: #fff; position: relative; overflow: hidden; box-shadow: 0 18px 40px -18px rgba(0,0,0,.45);
+}
+.luo_app_phone::before {
+    content: ""; position: absolute; left: 50%; top: 0; width: 78px; height: 16px; margin-left: -39px;
+    background: #2b2b2b; border-radius: 0 0 10px 10px; z-index: 3;
+}
+.luo_app_phone_hd { height: 44px; background: var(--luo_orange); }
+.luo_app_phone_hd span { display: block; padding-top: 22px; color: #fff; font-size: 13px; }
+.luo_app_phone img { width: 100%; height: 168px; object-fit: cover; display: block; }
+.luo_app_phone ul { list-style: none; margin: 0; padding: 10px 12px; }
+.luo_app_phone li { height: 52px; margin-bottom: 8px; border-radius: 6px; background: #f5f5f5; }
+.luo_app_phone li:nth-child(odd) { background: #fff3e0; }
+.luo_app_share { margin-bottom: 16px; font-size: 12px; color: #666; }
+.luo_app_share a {
+    display: inline-block; margin: 0 5px; width: 30px; height: 30px; line-height: 30px; border-radius: 50%;
+    background: #e8e8e8; color: #666; font-size: 12px;
+}
+.luo_app_share a:hover { background: var(--luo_orange); color: #fff; }
+.luo_app_qr { width: 128px; margin: 0 auto; }
+.luo_app_qr_box {
+    width: 128px; height: 128px; padding: 6px; box-sizing: border-box; border: 1px solid #e6e6e6;
+    background:
+        repeating-linear-gradient(90deg, #333 0 6px, #fff 6px 12px) 0 0/100% 12px,
+        repeating-linear-gradient(0deg, rgba(255,255,255,.85) 0 6px, transparent 6px 12px) 0 0/100% 100%;
+}
+.luo_app_qr p { margin: 8px 0 0; font-size: 12px; color: #666; }
+
+.luo_app_right { width: 540px; }
+.luo_app_cloud { position: relative; height: 150px; margin-bottom: 10px; }
+.luo_app_cloud span {
+    position: absolute; width: 52px; height: 52px; line-height: 52px; border-radius: 50%;
+    text-align: center; color: #fff; font-size: 14px; box-shadow: 0 6px 14px -6px rgba(0,0,0,.35);
+}
+.luo_app_store {
+    display: inline-block; margin: 0 0 24px; padding: 0 26px; height: 52px; line-height: 52px;
+    background: #000; color: #fff; border-radius: 8px; font-size: 15px;
+}
+.luo_app_store:hover { background: #222; color: #fff; }
+.luo_app_right h1 { margin: 0 0 18px; font-size: 26px; font-weight: normal; color: #333; line-height: 36px; }
+.luo_app_right ul { list-style: none; margin: 0; padding: 0; }
+.luo_app_right li { position: relative; padding-left: 16px; margin-bottom: 9px; font-size: 14px; color: #666; line-height: 22px; }
+.luo_app_right li::before {
+    content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--luo_orange);
+}
+
+/* ---------- 14. 目的地（luo_mdd_*） ---------- */
+.luo_mdd_wrap { width: 1000px; margin: 0 auto; padding-bottom: 50px; }
+.luo_mdd_search { padding: 22px 0 26px; text-align: center; }
+.luo_mdd_search input {
+    width: 420px; height: 38px; padding: 0 14px; box-sizing: border-box; border: 2px solid var(--luo_orange);
+    border-right: 0; font-size: 14px; outline: none; vertical-align: middle;
+}
+.luo_mdd_search button {
+    width: 78px; height: 38px; border: 0; background: var(--luo_orange); color: #fff; font-size: 15px;
+    vertical-align: middle; cursor: pointer;
+}
+.luo_mdd_search button:hover { background: var(--luo_orange_deep); }
+.luo_mdd_hd { text-align: center; margin-bottom: 18px; }
+.luo_mdd_hd h2 { margin: 0 0 6px; font-size: 28px; font-weight: normal; color: #333; }
+.luo_mdd_hd p { margin: 0; font-size: 14px; color: #999; }
+.luo_mdd_tabs { list-style: none; margin: 0 0 22px; padding: 0; text-align: center; border-bottom: 1px solid #f1f1f1; }
+.luo_mdd_tabs li { display: inline-block; }
+.luo_mdd_tabs button {
+    padding: 0 18px; height: 44px; border: 0; background: none; font-size: 16px; color: #666; cursor: pointer;
+    border-bottom: 2px solid transparent;
+}
+.luo_mdd_tabs button.luo_is_on { color: var(--luo_orange); border-bottom-color: var(--luo_orange); }
+.luo_mdd_item_hd { margin: 0 0 12px; font-size: 16px; color: #333; }
+.luo_mdd_item_hd span { margin-left: 8px; font-size: 12px; color: #999; }
+.luo_mdd_list { list-style: none; margin: 0 -20px 0 0; padding: 0; }
+.luo_mdd_list li { float: left; width: 235px; margin: 0 20px 20px 0; }
+.luo_mdd_list a { display: block; position: relative; height: 148px; overflow: hidden; border-radius: 2px; }
+.luo_mdd_list img { width: 100%; height: 148px; object-fit: cover; display: block; transition: transform .5s ease; }
+.luo_mdd_list a:hover img { transform: scale(1.06); }
+.luo_mdd_list .luo_mdd_mask {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 12px 8px; color: #fff;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.62) 100%);
+}
+.luo_mdd_list .luo_mdd_name { font-size: 16px; }
+.luo_mdd_list .luo_mdd_tag { display: block; font-size: 12px; opacity: .88; }
+.luo_mdd_empty { padding: 50px 0; text-align: center; color: #999; }
+
+/* ---------- 15. 三页的移动端适配（≤767px 单列全屏，无横向滚动） ---------- */
+@media (max-width: 767px) {
+    .luo_ld_wrap, .luo_app_wrap, .luo_mdd_wrap { width: 100%; padding-left: 12px; padding-right: 12px; box-sizing: border-box; }
+    .luo_ld_bar { height: auto; padding: 12px 0; line-height: 1; }
+    .luo_ld_title { float: none; font-size: 20px; margin-bottom: 10px; }
+    .luo_ld_search { float: none; margin-left: 0; display: flex; }
+    .luo_ld_search input { width: auto; flex: 1; height: 36px; }
+    .luo_ld_search button { height: 36px; }
+    .luo_ld_side { float: none; width: 100%; }
+    .luo_ld_cat { display: flex; flex-wrap: wrap; overflow: visible; border-bottom: 0; padding-bottom: 2px; }
+    .luo_ld_cat li { flex: 0 0 50%; height: auto; padding: 10px 12px; box-sizing: border-box; border-bottom: 1px solid #f1f1f1; }
+    .luo_ld_cat li:nth-child(2n) { border-left: 1px solid #f1f1f1; }
+    .luo_ld_cat li h3 { font-size: 15px; }
+    .luo_ld_cat li::before, .luo_ld_cat li::after { display: none; }
+    .luo_ld_cat li.luo_is_on { margin: 0; border: 0; border-bottom: 2px solid var(--luo_orange); }
+    .luo_ld_cat li a { float: none; display: inline-block; margin-right: 6px; }
+    .luo_ld_panel { position: static; width: auto; min-height: 0; margin: 10px 0 0; }
+    .luo_ld_banner { float: none; width: 100%; height: 214px; margin-top: 12px; }
+    .luo_ld_banner_in { left: 20px; top: 26px; }
+    .luo_ld_banner_in h2 { margin-bottom: 6px; font-size: 24px; }
+    .luo_ld_banner_in p { margin-bottom: 14px; font-size: 14px; }
+    .luo_ld_banner_btn { height: 36px; line-height: 36px; padding: 0 22px; font-size: 14px; }
+    .luo_ld_banner_tags { left: 20px; bottom: 10px; }
+    .luo_ld_banner_tags span { margin-right: 16px; font-size: 12px; }
+    .luo_ld_navbar { height: auto; flex-wrap: wrap; }
+    .luo_ld_navbar li { flex: 0 0 25%; height: 92px; }
+    .luo_ld_navbar li a { height: 92px; }
+    .luo_ld_navbar li i { margin: 14px auto 6px; width: 32px; height: 32px; line-height: 32px; }
+    .luo_ld_hd { height: auto; line-height: 26px; }
+    .luo_ld_hd h2 { float: none; width: auto; font-size: 20px; }
+    .luo_ld_tabs { float: none; margin-top: 6px; overflow-x: auto; white-space: nowrap; }
+    .luo_ld_cards { margin: 0; }
+    .luo_ld_cards li { float: none; width: 100%; margin: 0 0 14px; }
+    .luo_ld_cards a { height: auto; }
+    .luo_ld_cards .luo_ld_img { height: 170px; }
+    .luo_ld_cards .luo_ld_cap { position: static; height: auto; }
+    .luo_ld_cards h3 { height: auto; }
+    .luo_ld_gl { margin: 0; }
+    .luo_ld_gl li { float: none; width: 100%; margin: 0 0 16px; }
+    .luo_ld_cols li { float: none; width: 100%; }
+
+    .luo_app_wrap { padding: 16px 12px 40px; }
+    .luo_app_main { display: block; }
+    .luo_app_left, .luo_app_right { width: 100%; }
+    .luo_app_phone { width: 230px; height: 446px; }
+    .luo_app_cloud { height: 110px; }
+    .luo_app_right h1 { font-size: 21px; line-height: 30px; }
+
+    .luo_mdd_search input { width: 66%; }
+    .luo_mdd_search button { width: 30%; }
+    .luo_mdd_tabs { overflow-x: auto; white-space: nowrap; }
+    .luo_mdd_list { margin: 0; }
+    .luo_mdd_list li { float: none; width: 100%; margin: 0 0 14px; }
+    .luo_mdd_list a, .luo_mdd_list img { height: 176px; }
+}
+
+/* 追加：浮动容器自清除（这三页的布局依赖浮动，统一兜底） */
+.luo_ld_bar::after,
+.luo_ld_hd::after,
+.luo_ld_top::after,
+.luo_ld_cards::after,
+.luo_ld_gl::after,
+.luo_ld_cols::after,
+.luo_mdd_list::after,
+.luo_mdd_wrap::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+.luo_ld_bar, .luo_ld_hd, .luo_ld_top, .luo_ld_cards, .luo_ld_gl, .luo_ld_cols, .luo_mdd_list { zoom: 1; }
+.luo_app_qr_box i { position: absolute; background: #333; display: block; }
